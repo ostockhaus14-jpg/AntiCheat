@@ -1,0 +1,21 @@
+name: AntiCheat
+version: 1.0.0
+main: de.anticheat.AntiCheatPlugin
+api-version: '1.21'
+description: Serverseitiges Anticheat fuer Paper
+commands:
+  anticheat:
+    description: Anticheat-Verwaltung
+    aliases: [ac]
+    usage: /<command> <alerts|info|reset|reload>
+    permission: anticheat.alerts
+permissions:
+  anticheat.alerts:
+    description: Alerts erhalten und /ac nutzen
+    default: op
+  anticheat.admin:
+    description: reload / reset
+    default: op
+  anticheat.bypass:
+    description: Von allen Checks ausgenommen
+    default: false
