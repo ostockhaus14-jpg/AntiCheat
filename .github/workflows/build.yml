@@ -19,75 +19,48 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Restore complete ModTools source
+      - name: Restore uploaded ModTools project
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
 
           if [[ -d .source-parts ]]; then
-            # Some staged pieces were stored as base64 text, others as decoded
-            # binary blobs. Normalize every part back to its original base64
-            # representation before rebuilding the archive.
-            : > /tmp/ModTools-source.b64
-            for part in .source-parts/[0-9][0-9]; do
-              [[ -f "$part" ]] || continue
-              if LC_ALL=C grep -Iq . "$part"; then
-                cat "$part" >> /tmp/ModTools-source.b64
-              else
-                base64 -w0 "$part" >> /tmp/ModTools-source.b64
-              fi
-            done
+            echo "Reassembling the uploaded base64 ZIP archive..."
+            cat .source-parts/[0-9][0-9] > /tmp/ModTools-source.zip.b64
+            base64 --decode /tmp/ModTools-source.zip.b64 > /tmp/ModTools-source.zip
 
-            base64 -d /tmp/ModTools-source.b64 > /tmp/ModTools-source.archive
+            echo "Validating archive..."
+            unzip -tq /tmp/ModTools-source.zip
+
             mkdir -p /tmp/ModTools-extracted
+            unzip -q /tmp/ModTools-source.zip -d /tmp/ModTools-extracted
 
-            if tar -tzf /tmp/ModTools-source.archive >/dev/null 2>&1; then
-              tar -xzf /tmp/ModTools-source.archive -C /tmp/ModTools-extracted
-            elif unzip -tq /tmp/ModTools-source.archive >/dev/null 2>&1; then
-              unzip -q /tmp/ModTools-source.archive -d /tmp/ModTools-extracted
-            else
-              echo "::warning::Archive validation failed; checking whether the gzip stream can still be recovered."
-              file /tmp/ModTools-source.archive
-              gzip -tv /tmp/ModTools-source.archive || true
-              gzip -dc /tmp/ModTools-source.archive > /tmp/ModTools-source.tar || true
-              ls -l /tmp/ModTools-source.archive /tmp/ModTools-source.tar
-              tar -tf /tmp/ModTools-source.tar >/tmp/ModTools-tar-list.txt 2>/tmp/ModTools-tar-error.txt || true
-              cat /tmp/ModTools-tar-error.txt
-              head -80 /tmp/ModTools-tar-list.txt
-              tar -xf /tmp/ModTools-source.tar -C /tmp/ModTools-extracted || true
-              if ! find /tmp/ModTools-extracted -type f -name pom.xml -print -quit | grep -q .; then
-                echo "::error::Could not recover a complete project from the reconstructed archive."
-                exit 1
-              fi
-            fi
-
-            POM_PATH="$(find /tmp/ModTools-extracted -type f -name pom.xml -print -quit)"
-            if [[ -z "$POM_PATH" ]]; then
-              echo "::error::No pom.xml found in the restored project."
-              find /tmp/ModTools-extracted -maxdepth 4 -type f -print
+            POM="$(find /tmp/ModTools-extracted -type f -name pom.xml -print -quit)"
+            if [[ -z "$POM" ]]; then
+              echo "::error::The archive is valid, but it contains no pom.xml."
+              find /tmp/ModTools-extracted -maxdepth 3 -type f | head -80
               exit 1
             fi
 
-            PROJECT_ROOT="$(dirname "$POM_PATH")"
+            PROJECT_ROOT="$(dirname "$POM")"
+            echo "Using project root: $PROJECT_ROOT"
+
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
             cp -a "$PROJECT_ROOT"/. .
-            rm -rf .source-parts
+            rm -rf .source-parts .project-zip .project-parts
 
-            cat > README.md <<'README'
-          # ModTools / GlowAC
+            echo "Restored files:"
+            find . -maxdepth 3 -type f | sort | head -100
 
-          Paper plugin for Paper 1.21.10. Build with Java 21 and Maven.
-
-          The compiled plugin is `target/ModTools-1.1.0.jar`.
-          README
-
-            git add -A
-            if ! git diff --cached --quiet; then
-              git -c user.name="github-actions[bot]" \
-                  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                  commit -m "Restore complete ModTools GlowAC project"
-              git push origin HEAD:main
+            if [[ "$GITHUB_EVENT_NAME" == "push" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+              git add -A
+              if ! git diff --cached --quiet; then
+                git -c user.name="github-actions[bot]" \
+                    -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                    commit -m "Replace repository with complete ModTools GlowAC source"
+                git push origin HEAD:main
+              fi
             fi
           fi
 
@@ -98,11 +71,11 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Verify project root
+      - name: Verify project files
         run: |
           test -f pom.xml
           test -f src/main/resources/plugin.yml
-          echo "Building $(grep -o '<artifactId>[^<]*</artifactId>' pom.xml | head -1)"
+          test -f src/main/resources/config.yml
 
       - name: Build plugin with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
