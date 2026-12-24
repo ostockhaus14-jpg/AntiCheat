@@ -1,11 +1,5 @@
 # ModTools / GlowAC
 
-Complete Paper plugin project.
+Paper plugin for Paper 1.21.10. Build with Java 21 and Maven.
 
-The repository is built automatically with GitHub Actions using Java 21 and Maven. The compiled artifact is `ModTools-1.1.0.jar`.
-
-Run locally with:
-
-```bash
-mvn --batch-mode clean package
-```
+The compiled plugin is `target/ModTools-1.1.0.jar`.
