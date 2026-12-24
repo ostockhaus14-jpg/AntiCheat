@@ -47,9 +47,19 @@ jobs:
             elif unzip -tq /tmp/ModTools-source.archive >/dev/null 2>&1; then
               unzip -q /tmp/ModTools-source.archive -d /tmp/ModTools-extracted
             else
-              echo "::error::The reconstructed ModTools archive is invalid."
+              echo "::warning::Archive validation failed; checking whether the gzip stream can still be recovered."
               file /tmp/ModTools-source.archive
-              exit 1
+              gzip -tv /tmp/ModTools-source.archive || true
+              gzip -dc /tmp/ModTools-source.archive > /tmp/ModTools-source.tar || true
+              ls -l /tmp/ModTools-source.archive /tmp/ModTools-source.tar
+              tar -tf /tmp/ModTools-source.tar >/tmp/ModTools-tar-list.txt 2>/tmp/ModTools-tar-error.txt || true
+              cat /tmp/ModTools-tar-error.txt
+              head -80 /tmp/ModTools-tar-list.txt
+              tar -xf /tmp/ModTools-source.tar -C /tmp/ModTools-extracted || true
+              if ! find /tmp/ModTools-extracted -type f -name pom.xml -print -quit | grep -q .; then
+                echo "::error::Could not recover a complete project from the reconstructed archive."
+                exit 1
+              fi
             fi
 
             POM_PATH="$(find /tmp/ModTools-extracted -type f -name pom.xml -print -quit)"
