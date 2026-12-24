@@ -19,43 +19,65 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Replace repository with complete uploaded source
+      - name: Restore complete ModTools source
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -d .source-parts ]]; then
-            cat .source-parts/[0-9][0-9] > /tmp/ModTools-source.tar.gz
-            mkdir -p /tmp/ModTools-source
-            tar -xzf /tmp/ModTools-source.tar.gz -C /tmp/ModTools-source
 
+          if [[ -d .source-parts ]]; then
+            # Some staged pieces were stored as base64 text, others as decoded
+            # binary blobs. Normalize every part back to its original base64
+            # representation before rebuilding the archive.
+            : > /tmp/ModTools-source.b64
+            for part in .source-parts/[0-9][0-9]; do
+              [[ -f "$part" ]] || continue
+              if LC_ALL=C grep -Iq . "$part"; then
+                cat "$part" >> /tmp/ModTools-source.b64
+              else
+                base64 -w0 "$part" >> /tmp/ModTools-source.b64
+              fi
+            done
+
+            base64 -d /tmp/ModTools-source.b64 > /tmp/ModTools-source.archive
+            mkdir -p /tmp/ModTools-extracted
+
+            if tar -tzf /tmp/ModTools-source.archive >/dev/null 2>&1; then
+              tar -xzf /tmp/ModTools-source.archive -C /tmp/ModTools-extracted
+            elif unzip -tq /tmp/ModTools-source.archive >/dev/null 2>&1; then
+              unzip -q /tmp/ModTools-source.archive -d /tmp/ModTools-extracted
+            else
+              echo "::error::The reconstructed ModTools archive is invalid."
+              file /tmp/ModTools-source.archive
+              exit 1
+            fi
+
+            POM_PATH="$(find /tmp/ModTools-extracted -type f -name pom.xml -print -quit)"
+            if [[ -z "$POM_PATH" ]]; then
+              echo "::error::No pom.xml found in the restored project."
+              find /tmp/ModTools-extracted -maxdepth 4 -type f -print
+              exit 1
+            fi
+
+            PROJECT_ROOT="$(dirname "$POM_PATH")"
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
-            cp -a /tmp/ModTools-source/. .
+            cp -a "$PROJECT_ROOT"/. .
+            rm -rf .source-parts
+
             cat > README.md <<'README'
           # ModTools / GlowAC
 
-          Complete Paper 1.21.10 plugin source from the uploaded ModTools-GlowAC project.
+          Paper plugin for Paper 1.21.10. Build with Java 21 and Maven.
 
-          ## Build
-
-          GitHub Actions automatically builds the plugin on every push to `main`.
-
-          The generated JAR is named `ModTools-1.1.0.jar` and is uploaded as a workflow artifact.
-
-          Local build:
-
-          ```bash
-          mvn --batch-mode clean package
-          ```
+          The compiled plugin is `target/ModTools-1.1.0.jar`.
           README
 
-            if [[ "$GITHUB_EVENT_NAME" == "push" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-              git add -A
-              if ! git diff --cached --quiet; then
-                git -c user.name="github-actions[bot]" \
-                    -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                    commit -m "Replace repository with complete ModTools GlowAC source"
-                git push origin HEAD:main
-              fi
+            git add -A
+            if ! git diff --cached --quiet; then
+              git -c user.name="github-actions[bot]" \
+                  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                  commit -m "Restore complete ModTools GlowAC project"
+              git push origin HEAD:main
             fi
           fi
 
@@ -65,6 +87,12 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+
+      - name: Verify project root
+        run: |
+          test -f pom.xml
+          test -f src/main/resources/plugin.yml
+          echo "Building $(grep -o '<artifactId>[^<]*</artifactId>' pom.xml | head -1)"
 
       - name: Build plugin with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
