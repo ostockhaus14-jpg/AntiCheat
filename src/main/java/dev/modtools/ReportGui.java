@@ -207,7 +207,7 @@ public final class ReportGui implements Listener {
             return;
         }
         if (!p.hasPermission("reportdash.use")) {
-            Bukkit.getScheduler().runTask(plugin, p::closeInventory);
+            Bukkit.getScheduler().runTask(plugin, (Runnable) p::closeInventory);
             return;
         }
 
