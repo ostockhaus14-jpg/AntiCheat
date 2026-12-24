@@ -1,15 +1,11 @@
-# AntiCheat
+# ModTools / GlowAC
 
-Server-side anti-cheat plugin for Paper 1.21.10.
+Complete Paper plugin project.
 
-## Build
+The repository is built automatically with GitHub Actions using Java 21 and Maven. The compiled artifact is `ModTools-1.1.0.jar`.
 
-The GitHub Actions workflow builds the plugin with Java 21 and Maven. The resulting `AntiCheat.jar` is published as a workflow artifact.
-
-To build locally, run:
+Run locally with:
 
 ```bash
 mvn --batch-mode clean package
 ```
-
-The JAR is written to `target/AntiCheat.jar`.

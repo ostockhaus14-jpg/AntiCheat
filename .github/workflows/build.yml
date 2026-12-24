@@ -1,24 +1,63 @@
-name: Build AntiCheat
+name: Build ModTools GlowAC
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Build with Maven
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Replace repository with complete uploaded source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d .source-parts ]]; then
+            cat .source-parts/[0-9][0-9] > /tmp/ModTools-source.tar.gz
+            mkdir -p /tmp/ModTools-source
+            tar -xzf /tmp/ModTools-source.tar.gz -C /tmp/ModTools-source
+
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+            cp -a /tmp/ModTools-source/. .
+            cat > README.md <<'README'
+          # ModTools / GlowAC
+
+          Complete Paper 1.21.10 plugin source from the uploaded ModTools-GlowAC project.
+
+          ## Build
+
+          GitHub Actions automatically builds the plugin on every push to `main`.
+
+          The generated JAR is named `ModTools-1.1.0.jar` and is uploaded as a workflow artifact.
+
+          Local build:
+
+          ```bash
+          mvn --batch-mode clean package
+          ```
+          README
+
+            if [[ "$GITHUB_EVENT_NAME" == "push" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+              git add -A
+              if ! git diff --cached --quiet; then
+                git -c user.name="github-actions[bot]" \
+                    -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                    commit -m "Replace repository with complete ModTools GlowAC source"
+                git push origin HEAD:main
+              fi
+            fi
+          fi
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -27,13 +66,13 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Build plugin
+      - name: Build plugin with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
 
-      - name: Upload plugin JAR
+      - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
-          name: AntiCheat
-          path: target/AntiCheat.jar
+          name: ModTools-1.1.0
+          path: target/ModTools-1.1.0.jar
           if-no-files-found: error
           retention-days: 14
