@@ -1,0 +1,172 @@
+name: ModTools
+version: 1.1.0
+main: dev.modtools.ModTools
+api-version: '1.21'
+description: Moderations-Befehle und AntiCheat (GlowAC)
+softdepend: [voicechat, LuckPerms]
+commands:
+  admin:
+    description: Admin-Einstellungen (nur OP)
+    usage: /<command> nick lp <Rolle>
+  pop:
+    description: Popt einem Spieler ein Totem und prüft auf AutoTotem
+    usage: /<command> <Spieler>
+    permission: modtools.pop
+  tp:
+    description: Teleportiert dich zu einem Spieler
+    usage: /<command> <Spieler>
+    permission: modtools.tp
+  tphere:
+    description: Teleportiert einen Spieler zu dir
+    usage: /<command> <Spieler>
+    permission: modtools.tphere
+  mute:
+    description: Mutet einen Spieler (auch offline)
+    usage: /<command> <Spieler> <Zeit> [Grund]
+    permission: modtools.mute
+  unmute:
+    description: Hebt einen Mute auf
+    usage: /<command> <Spieler>
+    permission: modtools.unmute
+  ban:
+    description: Bannt einen Spieler (auch offline)
+    usage: /<command> <Spieler> [Grund] [Zeit]
+    permission: modtools.ban
+  unban:
+    description: Hebt einen Bann auf
+    usage: /<command> <Spieler>
+    permission: modtools.unban
+  userinfo:
+    description: Zeigt Infos zu einem Spieler (erster Beitritt, mögliche Zweitaccounts)
+    usage: /<command> <Spieler>
+    permission: modtools.userinfo
+  freeze:
+    description: Friert einen Spieler ein (nur Chat und Voicechat bleiben möglich)
+    usage: /<command> <Spieler>
+    permission: modtools.freeze
+    aliases: [unfreeze]
+  nick:
+    description: Schaltet deinen Nick um (zufälliger, vergebener Name)
+    usage: /<command> [neu]
+  masban:
+    description: Bannt einen Spieler und alle bekannten Zweitaccounts
+    usage: /<command> <Spieler> [Grund] [Zeit]
+    permission: modtools.masban
+  editban:
+    description: Ändert die Dauer eines bestehenden Banns
+    usage: /<command> <Spieler> <Zeit>
+    permission: modtools.editban
+  vanish:
+    description: Macht dich unsichtbar (nur für Spieler mit vanish.use sichtbar)
+    usage: /<command>
+    permission: vanish.use
+  supervanish:
+    description: Wie Vanish, aber nur für Spieler mit supervanish.use sichtbar
+    usage: /<command>
+    permission: supervanish.use
+  report:
+    description: Meldet einen Spieler beim Team
+    usage: /<command> <Spieler> <Grund>
+    permission: report.use
+  reportdash:
+    description: Öffnet das Report-Dashboard
+    usage: /<command>
+    permission: reportdash.use
+  anticheat:
+    description: Anticheat-Verwaltung
+    aliases: [ac]
+    usage: /<command> <alerts|info|reset|reload>
+    permission: anticheat.alerts
+permissions:
+  modtools.*:
+    description: Alle ModTools-Rechte
+    default: op
+    children:
+      modtools.pop: true
+      modtools.tp: true
+      modtools.tphere: true
+      modtools.mute: true
+      modtools.unmute: true
+      modtools.ban: true
+      modtools.unban: true
+      modtools.masban: true
+      modtools.editban: true
+      modtools.userinfo: true
+      modtools.vpn.notify: true
+      modtools.freeze: true
+      modtools.nick: true
+  modtools.pop:
+    default: op
+  modtools.tp:
+    default: op
+  modtools.tphere:
+    default: op
+  modtools.mute:
+    default: op
+  modtools.unmute:
+    default: op
+  modtools.ban:
+    default: op
+  modtools.unban:
+    default: op
+  modtools.userinfo:
+    default: op
+  modtools.vpn.notify:
+    description: Bekommt Meldungen, wenn jemand mit VPN/Proxy beitritt
+    default: op
+  modtools.freeze:
+    description: Darf Spieler einfrieren und bekommt Freeze-Meldungen
+    default: op
+  modtools.freeze.exempt:
+    description: Kann nicht eingefroren werden
+    default: false
+  modtools.nick:
+    description: Darf /nick benutzen
+    default: op
+  modtools.masban:
+    description: Darf Spieler samt Zweitaccounts bannen
+    default: op
+  modtools.editban:
+    description: Darf die Dauer von Banns ändern
+    default: op
+  vanish.use:
+    description: Darf /vanish nutzen und Vanish-Spieler sehen
+    default: op
+  supervanish.use:
+    description: Darf /supervanish nutzen und Supervanish-Spieler sehen
+    default: op
+  report.use:
+    description: Darf Spieler mit /report melden
+    default: true
+  reportdash.use:
+    description: Darf /reportdash nutzen und bekommt Report-Meldungen im Chat
+    default: op
+  glowac.report.cobweb-hit:
+    description: Cobweb-Hit-Meldungen erhalten
+    default: op
+  glowac.report.autototem:
+    description: AutoTotem-Meldungen erhalten
+    default: op
+  glowac.report.fly:
+    description: Fly-Meldungen erhalten
+    default: op
+  glowac.report.stunslam:
+    description: StunSlam-Meldungen erhalten
+    default: op
+  glowac.report.*:
+    description: Alle Meldungen erhalten
+    default: op
+    children:
+      glowac.report.cobweb-hit: true
+      glowac.report.autototem: true
+      glowac.report.fly: true
+      glowac.report.stunslam: true
+  glowac.imune:
+    description: Wird nicht vom AntiCheat geprueft oder gemeldet
+    default: false
+  anticheat.alerts:
+    description: /ac nutzen (alerts, info)
+    default: op
+  anticheat.admin:
+    description: /ac reload und /ac reset
+    default: op

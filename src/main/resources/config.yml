@@ -1,0 +1,174 @@
+# Einstellungen für /pop (AutoTotem-Check)
+pop:
+  # So lange (in Ticks, 20 = 1 Sekunde) wird nach dem Pop beobachtet,
+  # ob der Spieler ein neues Totem in die Offhand legt.
+  check-window-ticks: 40
+  # Wird das Totem innerhalb dieser Ticks (1 Tick = 50 ms) wieder in der
+  # Offhand sein, gilt das als Verdacht auf AutoTotem.
+  autototem-threshold-ticks: 2
+
+# Einstellungen für /mute
+mute:
+  # Gemutete Spieler können auch im Simple Voice Chat nicht mehr sprechen (hören geht weiter)
+  voicechat: true
+  # Diese Befehle sind für gemutete Spieler gesperrt (ohne "/")
+  blocked-commands:
+    - msg
+    - tell
+    - w
+    - whisper
+    - m
+    - t
+    - r
+    - reply
+    - me
+
+# Entfernt das normale Vanilla-/tp (und /teleport). Nur das Plugin-/tp bleibt.
+remove-vanilla-tp: true
+
+# Einstellungen für /ban
+ban:
+  # true = Grund ist Pflicht (/ban und /masban), false = Grund optional
+  require-reason: false
+
+# VPN-/Proxy-Erkennung beim Login (per IP-Reputationsdienst)
+vpn:
+  enabled: true
+  # proxycheck  = proxycheck.io (HTTPS, ca. 1000 Abfragen/Tag ohne Key, mit Gratis-Key mehr)
+  # ip-api      = ip-api.com (HTTP, gratis nur nicht-kommerziell, erkennt auch Rechenzentren)
+  provider: proxycheck
+  api-key: ""
+  # kick   = VPN-Nutzer nicht reinlassen (Team wird benachrichtigt)
+  # notify = nur das Team benachrichtigen
+  action: kick
+  # true = nur Spieler abweisen, die noch nie auf dem Server waren (weniger Fehlalarme,
+  #        trifft vor allem neue Zweitaccounts)
+  only-new-accounts: true
+  # nur ip-api: Rechenzentren/Hosting ebenfalls als VPN werten
+  block-hosting: true
+  timeout-ms: 3000
+  cache-hours: 24
+  # Abfrage schlägt fehl: true = Spieler trotzdem reinlassen
+  fail-open: true
+  # Spielernamen oder UUIDs, die nie geprüft werden
+  exempt-players: []
+  kick-message: "VPN/Proxy erkannt. Bitte schalte dein VPN aus und verbinde dich neu."
+
+# Einstellungen für /freeze
+freeze:
+  # Diese Befehle dürfen eingefrorene Spieler weiter nutzen (ohne "/")
+  allowed-commands:
+    - msg
+    - tell
+    - w
+    - whisper
+    - r
+    - reply
+
+# Einstellungen für /nick
+nick:
+  # true = Mojang prüft, ob der Name wirklich vergeben ist (und liefert dessen Skin).
+  # Braucht eine Internetverbindung des Servers.
+  verify-mojang: true
+  # So viele Namen werden pro Nick höchstens bei Mojang geprüft
+  max-attempts: 15
+  # Eigene Namen, die bevorzugt probiert werden (zusätzlich zu den automatisch erzeugten)
+  names: []
+  # Konsolenbefehle beim Nicken / Entnicken (%player% = echter Name), z. B. um bei einem
+  # Rang-Plugin den Prefix auszublenden. Beispiel (LuckPerms):
+  #   commands-on:  ["lp user %player% parent add member"]
+  #   commands-off: ["lp user %player% parent remove member"]
+  # LuckPerms-Gruppe, die man waehrend des Nicks hat ("" = Rolle nicht aendern)
+  rank: member
+  commands-on: []
+  commands-off: []
+
+# Einstellungen für /vanish und /supervanish
+vanish:
+  # true = Wer nicht sehen darf, bekommt beim Verschwinden/Auftauchen eine
+  # Vanilla-"verlassen"/"beigetreten"-Meldung
+  fake-messages: true
+
+# Einstellungen für /report und /reportdash
+report:
+  # Wartezeit zwischen zwei Reports desselben Spielers
+  cooldown-seconds: 60
+  max-reason-length: 200
+  # Item im Dashboard, wenn kein Schlüsselwort passt
+  default-item: PAPER
+  # Schlüsselwort (kommt im Grund vor, Groß-/Kleinschreibung egal) -> Item.
+  # Es gilt der erste Treffer von oben. Keine Punkte in den Schlüsselwörtern verwenden.
+  reason-items:
+    killaura: DIAMOND_SWORD
+    aura: DIAMOND_SWORD
+    reach: DIAMOND_SWORD
+    autoclicker: IRON_SWORD
+    fly: FEATHER
+    flug: FEATHER
+    speed: SUGAR
+    noclip: ELYTRA
+    xray: ENDER_EYE
+    esp: ENDER_EYE
+    wallhack: ENDER_EYE
+    hack: SKELETON_SKULL
+    cheat: SKELETON_SKULL
+    client: SKELETON_SKULL
+    beleidig: OAK_SIGN
+    spam: OAK_SIGN
+    chat: OAK_SIGN
+    toxisch: OAK_SIGN
+    rassis: OAK_SIGN
+    werbung: OAK_SIGN
+    grief: TNT
+    zerstör: TNT
+    raub: TNT
+    steal: CHEST
+    stehl: CHEST
+    scam: EMERALD
+    betrug: EMERALD
+    bug: REDSTONE
+    dupe: REDSTONE
+    exploit: REDSTONE
+    name: NAME_TAG
+    skin: NAME_TAG
+    afk: CLOCK
+
+# ---- AntiCheat (GlowAC) ----
+settings:
+  message-format: "&e[GlowAC] &c%player% &e(%action%) [%count%x]"
+  alert-cooldown-ms: 400
+  log-to-console: true
+  # Verdaechtige Aktion abbrechen
+  setback: true
+  vl-decay-interval-seconds: 30
+  vl-decay-amount: 1.0
+
+punishment:
+  enabled: true
+  # Wird ausgefuehrt, sobald ein Check sein max-vl erreicht.
+  commands:
+    - "kick %player% Anti-Cheat: Unerlaubte Modifikation erkannt (%check%)"
+
+notifications:
+  # Team-Info, wenn ein Spieler einen anderen trifft, der mit Kopf und Beinen im Spinnennetz steht
+  cobweb-hit:
+    enabled: true
+
+checks:
+  autototem:
+    enabled: true
+    max-vl: 8
+    # Zeitfenster in ms, das als "gleicher Tick" gilt
+    window-ms: 50
+  stunslam:
+    enabled: true
+    max-vl: 5
+    # Maximaler Abstand zwischen Axt- und Mace-Schlag (50 ms = 1 Tick)
+    window-ms: 50
+  fly:
+    enabled: true
+    max-vl: 5
+    # Zeitfenster in Ticks (20 = 1 Sekunde)
+    hover-ticks: 60
+    # Mindestens so viele Bloecke hoch oder runter innerhalb dieser Zeit
+    min-move: 0.5
