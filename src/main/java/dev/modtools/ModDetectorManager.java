@@ -59,7 +59,7 @@ public final class ModDetectorManager {
         // Start on the next server tick and read the connection state regularly.
         // This is read-only: no plugin message is sent to the client.
         pollPlayers();
-        pollTask = Bukkit.getScheduler().runTaskTimer(plugin, this::pollPlayers, 1L, 10L);
+        pollTask = Bukkit.getScheduler().runTaskTimer(plugin, (Runnable) this::pollPlayers, 1L, 10L);
 
         plugin.getLogger().info("ModDetector gestartet (passiv, ohne Client-UI oder aktive Probes).");
     }
