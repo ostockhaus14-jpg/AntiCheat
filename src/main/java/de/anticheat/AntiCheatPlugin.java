@@ -37,6 +37,11 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
     private long lastStall;
 
     protected void enableAntiCheat() {
+        // Merge newly shipped defaults into existing server configs without
+        // overwriting values that an administrator has already customized.
+        getConfig().options().copyDefaults(true);
+        saveConfig();
+
         violations = new ViolationManager(this);
         violations.start();
 
@@ -138,8 +143,12 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
     }
 
     public void reload() {
-        reloadConfig();
         violations.stop();
+        reloadConfig();
+        // Keep older config.yml files forward-compatible while preserving all
+        // existing administrator values.
+        getConfig().options().copyDefaults(true);
+        saveConfig();
         violations.start();
     }
 }
