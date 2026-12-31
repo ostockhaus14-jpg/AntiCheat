@@ -28,7 +28,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * while a recently attacked living target is moving, plus repeated large
  * turns that finish very close to the attacked target.
  *
- * Findings add VL and staff alerts only; this check never cancels attacks.
+ * Findings add VL and staff alerts. Action cancellation is controlled by the
+ * per-check cancel-action option and is disabled by default.
  */
 public final class AimAssistCheck extends CheckBase {
 
@@ -41,7 +42,7 @@ public final class AimAssistCheck extends CheckBase {
         super(plugin, "aimassist");
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onAttack(PrePlayerAttackEntityEvent event) {
         Player player = event.getPlayer();
         if (!event.willAttack() || !enabled(player) || networkUnstable(player)
@@ -74,9 +75,11 @@ public final class AimAssistCheck extends CheckBase {
                 >= (long) plugin.num(checkName, "flag-cooldown-ms", 2500.0) * NANOS_PER_MILLI) {
             state.lastSnapFlagNanos = now;
             state.snapTimes.clear();
-            flag(player, 0.5, String.format(java.util.Locale.ROOT,
+            if (flag(player, 0.5, String.format(java.util.Locale.ROOT,
                     "repeated attack snap yaw-delta=%.2f target-error=%.3f",
-                    state.lastYawDelta, error));
+                    state.lastYawDelta, error))) {
+                event.setCancelled(true);
+            }
         }
     }
 
@@ -93,7 +96,7 @@ public final class AimAssistCheck extends CheckBase {
         state.lastCombatNanos = System.nanoTime();
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onRotation(PlayerMoveEvent event) {
         Player player = event.getPlayer();
         Location from = event.getFrom();
@@ -194,9 +197,11 @@ public final class AimAssistCheck extends CheckBase {
         if (state.linearStreak >= requiredStreak && now - state.lastLinearFlagNanos >= cooldown) {
             state.lastLinearFlagNanos = now;
             state.linearStreak = 0;
-            flag(player, 0.5, String.format(java.util.Locale.ROOT,
+            if (flag(player, 0.5, String.format(java.util.Locale.ROOT,
                     "uniform target tracking samples=%d yaw-stddev=%.5f pitch-stddev=%.5f error=%.3f",
-                    sampleWindow, yawStdDev, pitchStdDev, afterError));
+                    sampleWindow, yawStdDev, pitchStdDev, afterError))) {
+                event.setCancelled(true);
+            }
         }
     }
 
