@@ -8,7 +8,7 @@ tab completer are extended in `de.anticheat.AcCommand`.
 | Command | Permission | Purpose |
 |---|---|---|
 | `/anticheat alerts` | `anticheat.alerts` | Toggles personal staff alerts; existing behavior |
-| `/anticheat checks` | `anticheat.admin` | Lists all 16 managed checks, state and max VL |
+| `/anticheat checks` | `anticheat.admin` | Lists all 19 managed checks, state and max VL |
 | `/anticheat toggle <check>` | `anticheat.admin` | Toggles a check and immediately saves `config.yml` |
 | `/anticheat setvl <check> <amount>` | `anticheat.admin` | Sets a positive max-VL threshold and saves `config.yml` |
 | `/anticheat info <player>` | `anticheat.admin` | Shows all managed VLs, ping, passive client brand and ModDetector signals |
@@ -21,9 +21,9 @@ gate. Operators receive both nodes by default.
 
 ## Managed check identifiers
 
-The user-facing check names are Reach, KillAura, NoFall, Speed, Scaffold,
-Velocity, Autoclicker, Spider, Jesus, FastPlace, Criticals, Timer,
-InventoryMove, AimAssist, RoboticMovement and InputMacro.
+The managed checks are AutoTotem, StunSlam, Fly, Reach, KillAura, NoFall,
+Speed, Scaffold, Velocity, Autoclicker, Spider, Jesus, FastPlace, Criticals,
+Timer, InventoryMove, AimAssist, RoboticMovement and InputMacro.
 
 RoboticMovement intentionally maps to the existing internal config and VL key
 `macromovement`; both `RoboticMovement` and `macromovement` are accepted
