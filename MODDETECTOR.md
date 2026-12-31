@@ -6,7 +6,7 @@ Der ModDetector wertet ausschliesslich passive Client-Signale aus:
 
 - den vom Client gesendeten Minecraft-Brand-String;
 - Plugin-Channel-Namen, die der Client selbst ueber seinen Register-Payload bekannt gibt;
-- bekannte Channel-Nachrichten, nachdem ein passender Channel registriert wurde.
+- die vom Client angekuendigten Channel-Namen (Register-Payloads).
 
 Es werden keine Pakete mit UIs, Sign-Editoren, Buechern, Inventaren, Chat-Prompts oder aehnlichen Probe-Fenstern an den Client gesendet. Es gibt auch keine unsichtbaren oder kurz aufblinkenden Fenster.
 

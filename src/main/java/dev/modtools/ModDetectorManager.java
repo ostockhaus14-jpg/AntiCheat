@@ -12,7 +12,6 @@ import org.bukkit.plugin.messaging.PluginMessageListener;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -22,7 +21,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.logging.Level;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
@@ -37,8 +35,6 @@ public final class ModDetectorManager implements PluginMessageListener {
     private static final String BRAND_CHANNEL = "minecraft:brand";
     private static final String REGISTER_CHANNEL = "minecraft:register";
     private static final String UNREGISTER_CHANNEL = "minecraft:unregister";
-    private static final Pattern VALID_CHANNEL =
-            Pattern.compile("^[a-z0-9._-]+:[a-z0-9/._-]+$");
 
     private final AntiCheatPlugin plugin;
     private final Messenger messenger;
@@ -52,7 +48,7 @@ public final class ModDetectorManager implements PluginMessageListener {
     private boolean enabled = true;
     private boolean notifyConsole = true;
     private String notifyPermission = "moddetector.alerts";
-    private int maxDynamicChannels = 128;
+    private int maxChannelsPerPlayer = 128;
 
     public ModDetectorManager(AntiCheatPlugin plugin) {
         this.plugin = plugin;
@@ -102,8 +98,8 @@ public final class ModDetectorManager implements PluginMessageListener {
         enabled = config.getBoolean("enabled", true);
         notifyConsole = config.getBoolean("notifications.console", true);
         notifyPermission = config.getString("notifications.permission", "moddetector.alerts");
-        maxDynamicChannels = Math.max(0, Math.min(512,
-                config.getInt("limits.max-dynamic-channels", 128)));
+        maxChannelsPerPlayer = Math.max(0, Math.min(512,
+                config.getInt("limits.max-announced-channels-per-player", 128)));
 
         rules.clear();
         ConfigurationSection section = config.getConfigurationSection("mods");
@@ -280,22 +276,11 @@ public final class ModDetectorManager implements PluginMessageListener {
         }
 
         PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
-        scan.channels.add(channel);
-        boolean matched = evaluate(player, scan, SignalSource.CHANNEL, channel, true);
-
-        // Only register channels that match a configured passive rule. This prevents
-        // arbitrary clients from making the plugin subscribe to unlimited channels.
-        if (matched && VALID_CHANNEL.matcher(channel).matches()) {
-            String normalized = channel.toLowerCase(Locale.ROOT);
-            if (!registeredChannels.contains(normalized)
-                    && registeredChannels.size() < maxDynamicChannels + 3) {
-                try {
-                    registerCoreChannel(normalized);
-                } catch (IllegalArgumentException exception) {
-                    plugin.getLogger().fine("ModDetector konnte Channel nicht registrieren: " + normalized);
-                }
-            }
+        if (!scan.channels.contains(channel) && scan.channels.size() >= maxChannelsPerPlayer) {
+            return;
         }
+        scan.channels.add(channel);
+        evaluate(player, scan, SignalSource.CHANNEL, channel, true);
     }
 
     private boolean evaluate(Player player, PlayerScan scan, SignalSource source, String value, boolean notify) {

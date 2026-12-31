@@ -18,7 +18,7 @@ notifications:
   permission: moddetector.alerts
 
 limits:
-  max-dynamic-channels: 128
+  max-announced-channels-per-player: 128
 
 mods:
 
