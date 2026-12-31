@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.3.1
+version: 1.4.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
@@ -157,6 +157,24 @@ permissions:
   glowac.report.stunslam:
     description: StunSlam-Meldungen erhalten
     default: op
+  glowac.report.reach:
+    description: Reach-Check-Meldungen erhalten
+    default: op
+  glowac.report.killaura:
+    description: KillAura-Check-Meldungen erhalten
+    default: op
+  glowac.report.nofall:
+    description: NoFall-Check-Meldungen erhalten
+    default: op
+  glowac.report.speed:
+    description: Speed-Check-Meldungen erhalten
+    default: op
+  glowac.report.scaffold:
+    description: Scaffold-Check-Meldungen erhalten
+    default: op
+  glowac.report.velocity:
+    description: Velocity-Check-Meldungen erhalten
+    default: op
   glowac.report.*:
     description: Alle Meldungen erhalten
     default: op
@@ -165,6 +183,12 @@ permissions:
       glowac.report.autototem: true
       glowac.report.fly: true
       glowac.report.stunslam: true
+      glowac.report.reach: true
+      glowac.report.killaura: true
+      glowac.report.nofall: true
+      glowac.report.speed: true
+      glowac.report.scaffold: true
+      glowac.report.velocity: true
   glowac.bypass:
     description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
     default: false

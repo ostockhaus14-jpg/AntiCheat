@@ -23,7 +23,13 @@ public final class ViolationManager {
             "autototem", "AutoTotem",
             "fly", "Fly",
             "stunslam", "Stunslam",
-            "cobweb-hit", "Cobweb-Hit");
+            "cobweb-hit", "Cobweb-Hit",
+            "reach", "Reach",
+            "killaura", "KillAura",
+            "nofall", "NoFall",
+            "speed", "Speed",
+            "scaffold", "Scaffold",
+            "velocity", "Velocity");
 
     public ViolationManager(AntiCheatPlugin plugin) {
         this.plugin = plugin;

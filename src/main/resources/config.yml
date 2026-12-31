@@ -172,3 +172,71 @@ checks:
     hover-ticks: 60
     # Mindestens so viele Bloecke hoch oder runter innerhalb dieser Zeit
     min-move: 0.5
+
+  # ---- Neue Verhaltenschecks ----
+  reach:
+    enabled: true
+    max-vl: 6
+    max-ping-ms: 250
+    min-tps: 18.0
+    hitbox-expansion: 0.10
+    distance-buffer: 0.20
+
+  killaura:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 250
+    min-tps: 18.0
+    multiaura-window-ms: 50
+    multiaura-targets: 3
+    wallhit:
+      enabled: true
+    wallhit-buffer: 2
+    wallhit-max-distance: 6.0
+    snap-yaw-degrees: 150.0
+    snap-pitch-degrees: 70.0
+    snap-buffer: 4
+    noswing-grace-ms: 150
+    noswing-buffer: 3
+    rotation:
+      enabled: true
+
+  nofall:
+    enabled: true
+    max-vl: 5
+    max-ping-ms: 300
+    min-tps: 18.0
+    minimum-fall-distance: 3.5
+    landing-grace-ticks: 2
+    apply-missing-fall-damage: true
+
+  speed:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 250
+    min-tps: 18.5
+    buffer: 3
+    attribute-multiplier: 2.65
+    sprint-multiplier: 1.30
+    base-buffer: 0.12
+    step-buffer: 0.08
+
+  scaffold:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 180
+    min-tps: 18.5
+    buffer: 3
+    rapid-place-buffer: 4
+    minimum-place-interval-ms: 28
+    ray-distance: 5.5
+
+  velocity:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 300
+    min-tps: 18.0
+    minimum-impulse: 0.18
+    minimum-projected-displacement: 0.08
+    obstruction-probe-distance: 0.75
+    buffer: 2

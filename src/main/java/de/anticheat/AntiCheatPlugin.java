@@ -1,5 +1,11 @@
 package de.anticheat;
 
+import de.anticheat.checks.KillAuraCheck;
+import de.anticheat.checks.NoFallCheck;
+import de.anticheat.checks.ReachCheck;
+import de.anticheat.checks.ScaffoldCheck;
+import de.anticheat.checks.SpeedCheck;
+import de.anticheat.checks.VelocityCheck;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
@@ -28,6 +34,16 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
         pm.registerEvents(new CombatListener(this), this);
 
         pm.registerEvents(new AutoTotemListener(this), this);
+
+        // Modular behavioral checks. Each class shares the ViolationManager pipeline.
+        pm.registerEvents(new ReachCheck(this), this);
+        pm.registerEvents(new KillAuraCheck(this), this);
+        pm.registerEvents(new NoFallCheck(this), this);
+        SpeedCheck speed = new SpeedCheck(this);
+        pm.registerEvents(speed, this);
+        Bukkit.getScheduler().runTaskTimer(this, (Runnable) speed, 1L, 1L);
+        pm.registerEvents(new ScaffoldCheck(this), this);
+        pm.registerEvents(new VelocityCheck(this), this);
 
         FlyCheck fly = new FlyCheck(this);
         pm.registerEvents(fly, this);
