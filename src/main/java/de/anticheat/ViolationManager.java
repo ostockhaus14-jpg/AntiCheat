@@ -19,17 +19,24 @@ public final class ViolationManager {
     private final Map<String, Integer> counts = new HashMap<>();
 
     private static final String LINE = "&e[GlowAC] &c%player% &e(%action%) [%count%x]";
-    private static final Map<String, String> NAMES = Map.of(
-            "autototem", "AutoTotem",
-            "fly", "Fly",
-            "stunslam", "Stunslam",
-            "cobweb-hit", "Cobweb-Hit",
-            "reach", "Reach",
-            "killaura", "KillAura",
-            "nofall", "NoFall",
-            "speed", "Speed",
-            "scaffold", "Scaffold",
-            "velocity", "Velocity");
+    private static final Map<String, String> NAMES = Map.ofEntries(
+            Map.entry("autototem", "AutoTotem"),
+            Map.entry("fly", "Fly"),
+            Map.entry("stunslam", "Stunslam"),
+            Map.entry("cobweb-hit", "Cobweb-Hit"),
+            Map.entry("reach", "Reach"),
+            Map.entry("killaura", "KillAura"),
+            Map.entry("nofall", "NoFall"),
+            Map.entry("speed", "Speed"),
+            Map.entry("scaffold", "Scaffold"),
+            Map.entry("velocity", "Velocity"),
+            Map.entry("autoclicker", "AutoClicker"),
+            Map.entry("spider", "Spider"),
+            Map.entry("jesus", "Jesus"),
+            Map.entry("fastplace", "FastPlace"),
+            Map.entry("criticals", "Criticals"),
+            Map.entry("timer", "Timer"),
+            Map.entry("inventorymove", "InventoryMove"));
 
     public ViolationManager(AntiCheatPlugin plugin) {
         this.plugin = plugin;

@@ -1,6 +1,13 @@
 package de.anticheat;
 
+import de.anticheat.checks.AutoClickerCheck;
+import de.anticheat.checks.CriticalsCheck;
+import de.anticheat.checks.FastPlaceCheck;
+import de.anticheat.checks.InventoryMoveCheck;
+import de.anticheat.checks.JesusCheck;
 import de.anticheat.checks.KillAuraCheck;
+import de.anticheat.checks.SpiderCheck;
+import de.anticheat.checks.TimerCheck;
 import de.anticheat.checks.NoFallCheck;
 import de.anticheat.checks.ReachCheck;
 import de.anticheat.checks.ScaffoldCheck;
@@ -44,6 +51,13 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this, (Runnable) speed, 1L, 1L);
         pm.registerEvents(new ScaffoldCheck(this), this);
         pm.registerEvents(new VelocityCheck(this), this);
+        pm.registerEvents(new AutoClickerCheck(this), this);
+        pm.registerEvents(new SpiderCheck(this), this);
+        pm.registerEvents(new JesusCheck(this), this);
+        pm.registerEvents(new FastPlaceCheck(this), this);
+        pm.registerEvents(new CriticalsCheck(this), this);
+        pm.registerEvents(new TimerCheck(this), this);
+        pm.registerEvents(new InventoryMoveCheck(this), this);
 
         FlyCheck fly = new FlyCheck(this);
         pm.registerEvents(fly, this);

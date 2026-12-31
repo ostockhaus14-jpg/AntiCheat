@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.4.0
+version: 1.5.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
@@ -175,6 +175,27 @@ permissions:
   glowac.report.velocity:
     description: Velocity-Check-Meldungen erhalten
     default: op
+  glowac.report.autoclicker:
+    description: AutoClicker-Check-Meldungen erhalten
+    default: op
+  glowac.report.spider:
+    description: Spider-Check-Meldungen erhalten
+    default: op
+  glowac.report.jesus:
+    description: Jesus-Check-Meldungen erhalten
+    default: op
+  glowac.report.fastplace:
+    description: FastPlace-Check-Meldungen erhalten
+    default: op
+  glowac.report.criticals:
+    description: Criticals-Check-Meldungen erhalten
+    default: op
+  glowac.report.timer:
+    description: Timer-Check-Meldungen erhalten
+    default: op
+  glowac.report.inventorymove:
+    description: InventoryMove-Check-Meldungen erhalten
+    default: op
   glowac.report.*:
     description: Alle Meldungen erhalten
     default: op
@@ -189,6 +210,13 @@ permissions:
       glowac.report.speed: true
       glowac.report.scaffold: true
       glowac.report.velocity: true
+      glowac.report.autoclicker: true
+      glowac.report.spider: true
+      glowac.report.jesus: true
+      glowac.report.fastplace: true
+      glowac.report.criticals: true
+      glowac.report.timer: true
+      glowac.report.inventorymove: true
   glowac.bypass:
     description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
     default: false

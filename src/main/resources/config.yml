@@ -103,6 +103,12 @@ report:
     aura: DIAMOND_SWORD
     reach: DIAMOND_SWORD
     autoclicker: IRON_SWORD
+    spider: FEATHER
+    jesus: WATER_BUCKET
+    fastplace: BRICK
+    criticals: IRON_SWORD
+    timer: CLOCK
+    inventorymove: CHEST
     fly: FEATHER
     flug: FEATHER
     speed: SUGAR
@@ -240,3 +246,81 @@ checks:
     minimum-projected-displacement: 0.08
     obstruction-probe-distance: 0.75
     buffer: 2
+
+  autoclicker:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 250
+    min-tps: 18.5
+    max-cps: 22
+    evidence-buffer: 4
+    minimum-interval-samples: 20
+    maximum-interval-stddev-ms: 1.5
+    minimum-robotic-interval-ms: 35.0
+    maximum-robotic-interval-ms: 125.0
+    attack-swing-link-ms: 300
+
+  spider:
+    enabled: true
+    max-vl: 6
+    max-ping-ms: 250
+    min-tps: 18.5
+    climb-window-ms: 750
+    minimum-wall-ascent: 1.45
+    minimum-upward-samples: 4
+
+  jesus:
+    enabled: true
+    max-vl: 6
+    max-ping-ms: 250
+    min-tps: 18.5
+    buffer: 5
+    surface-tolerance: 0.16
+    vertical-delta-tolerance: 0.025
+    minimum-horizontal-delta: 0.07
+    sink-distance: 0.14
+
+  fastplace:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 200
+    min-tps: 18.5
+    minimum-interval-ms: 45
+    buffer: 5
+
+  criticals:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 250
+    min-tps: 18.0
+    legitimate-jump-delta: 0.20
+    legitimate-jump-grace-ms: 1100
+    micro-hop-window-ms: 1200
+    micro-hop-min-delta: 0.035
+    micro-hop-max-delta: 0.15
+    maximum-micro-fall-distance: 0.24
+    micro-hop-samples: 2
+    attack-buffer: 2
+
+  timer:
+    enabled: true
+    max-vl: 8
+    max-ping-ms: 250
+    min-tps: 19.0
+    max-movement-updates-per-second: 24
+    burst-allowance: 4
+    maximum-token-debt: 1.0
+    overdraw-buffer: 6
+    flag-cooldown-ms: 1200
+
+  inventorymove:
+    enabled: true
+    max-vl: 6
+    max-ping-ms: 250
+    min-tps: 18.0
+    grace-ticks: 2
+    position-delta-squared: 0.0025
+    yaw-delta: 1.0
+    pitch-delta: 1.0
+    buffer: 3
+    close-inventory-on-violation: true
