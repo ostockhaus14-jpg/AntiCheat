@@ -456,5 +456,3 @@ checks:
     evidence-windows: 2
     evaluation-stride: 5
     flag-cooldown-ms: 6000
-    # false = only add VL and alert; true = cancel the triggering action after confirmation
-    cancel-actions: false
