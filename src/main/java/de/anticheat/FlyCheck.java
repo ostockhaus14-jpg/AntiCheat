@@ -68,7 +68,7 @@ public final class FlyCheck implements Listener, Runnable {
     private boolean allowed(Player p) {
         GameMode gm = p.getGameMode();
         AttributeInstance gravity = p.getAttribute(Attribute.GRAVITY);
-        return p.hasPermission("glowac.imune")
+        return plugin.isBypassed(p)
                 || gm == GameMode.CREATIVE || gm == GameMode.SPECTATOR
                 || p.getAllowFlight() || p.isFlying() || p.isGliding() || p.isRiptiding()
                 || p.isInsideVehicle() || p.isDead() || p.isSleeping()

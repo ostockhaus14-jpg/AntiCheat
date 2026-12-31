@@ -41,6 +41,7 @@ public final class ViolationManager {
     }
 
     public void notifyCounted(Player p, String check) {
+        if (plugin.isBypassed(p)) return;
         notifyStaff(check, line(p, check, count(p, check)));
     }
 
@@ -82,6 +83,8 @@ public final class ViolationManager {
 
     /** Meldet einen Verstoss. Gibt zurueck, ob ein Setback/Abbruch gewuenscht ist. */
     public boolean flag(Player p, String check, double amount, String info) {
+        if (plugin.isBypassed(p)) return false;
+
         FileConfiguration cfg = plugin.getConfig();
         PlayerData d = plugin.data(p);
         double vl = d.vl.merge(check, amount, Double::sum);

@@ -94,7 +94,7 @@ public final class AutoTotemListener implements Listener {
 
     private boolean skip(Player p) {
         GameMode gm = p.getGameMode();
-        return !plugin.enabled(CHECK) || p.hasPermission("glowac.imune")
+        return !plugin.enabled(CHECK) || plugin.isBypassed(p)
                 || gm == GameMode.CREATIVE || gm == GameMode.SPECTATOR;
     }
 

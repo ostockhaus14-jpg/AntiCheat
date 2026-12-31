@@ -59,6 +59,14 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
         return p.getName();
     }
 
+    /**
+     * Checks the explicit GlowAC bypass nodes.
+     * OP status alone does not grant either node; the legacy typo remains supported.
+     */
+    public boolean isBypassed(Player player) {
+        return player.hasPermission("glowac.bypass") || player.hasPermission("glowac.imune");
+    }
+
     public PlayerData data(Player p) {
         return data.computeIfAbsent(p.getUniqueId(), PlayerData::new);
     }

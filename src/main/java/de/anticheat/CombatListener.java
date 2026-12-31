@@ -29,7 +29,7 @@ public final class CombatListener implements Listener {
         if (!plugin.getConfig().getBoolean("notifications.cobweb-hit.enabled", true)) return;
         if (!(e.getDamager() instanceof Player attacker) || !(e.getEntity() instanceof Player victim)) return;
         if (e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
-        if (attacker.equals(victim) || attacker.hasPermission("glowac.imune")) return;
+        if (attacker.equals(victim) || plugin.isBypassed(attacker)) return;
 
         // Die GANZE Hitbox muss in Spinnennetzen stecken: jeder Block, den sie beruehrt
         // (oben, unten und seitlich), muss ein Spinnennetz sein.
@@ -49,7 +49,7 @@ public final class CombatListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onStunSlam(PrePlayerAttackEntityEvent e) {
         Player p = e.getPlayer();
-        if (!plugin.enabled("stunslam") || p.hasPermission("glowac.imune")) return;
+        if (!plugin.enabled("stunslam") || plugin.isBypassed(p)) return;
         if (p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) return;
         if (!(e.getAttacked() instanceof Player victim)) return;
 

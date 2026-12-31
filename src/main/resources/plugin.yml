@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.1.0
+version: 1.2.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
@@ -161,8 +161,11 @@ permissions:
       glowac.report.autototem: true
       glowac.report.fly: true
       glowac.report.stunslam: true
+  glowac.bypass:
+    description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
+    default: false
   glowac.imune:
-    description: Wird nicht vom AntiCheat geprueft oder gemeldet
+    description: Veralteter Alias fuer glowac.bypass.
     default: false
   anticheat.alerts:
     description: /ac nutzen (alerts, info)
