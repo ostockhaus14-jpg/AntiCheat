@@ -17,6 +17,9 @@ public final class AcCommand implements TabExecutor {
     private static final String PREFIX = "&e[GlowAC] &7";
     private static final String ADMIN_PERMISSION = "anticheat.admin";
     private static final List<CheckEntry> CHECKS = List.of(
+            new CheckEntry("autototem", "AutoTotem", List.of("auto-totem")),
+            new CheckEntry("stunslam", "StunSlam", List.of("stun-slam")),
+            new CheckEntry("fly", "Fly", List.of()),
             new CheckEntry("reach", "Reach", List.of()),
             new CheckEntry("killaura", "KillAura", List.of("kill-aura")),
             new CheckEntry("nofall", "NoFall", List.of("no-fall")),
