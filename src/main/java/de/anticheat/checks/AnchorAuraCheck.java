@@ -22,19 +22,24 @@ public final class AnchorAuraCheck extends CheckBase {
         if(!enabled(p)||networkUnstable(p)||e.getAction()!=Action.RIGHT_CLICK_BLOCK||e.getClickedBlock()==null)return;
         Material block=e.getClickedBlock().getType(), item=e.getItem()==null?Material.AIR:e.getItem().getType();
         State s=state(p); int tick=Bukkit.getCurrentTick();
-        if(block==Material.RESPAWN_ANCHOR && item==Material.GLOWSTONE && p.getWorld().getEnvironment()!=World.Environment.NETHER){
+        if(block!=Material.RESPAWN_ANCHOR || p.getWorld().getEnvironment()==World.Environment.NETHER)return;
+        if(item==Material.GLOWSTONE){
             if(s.stage==1 && tick-s.lastTick<=plugin.num(checkName,"sequence-window-ticks",12)) s.stage=2;
-            else s.stage=0;
+            else if(s.stage!=2) s.stage=0;
             s.lastTick=tick; s.anchor=e.getClickedBlock().getLocation();
-        } else if(block==Material.RESPAWN_ANCHOR && p.getWorld().getEnvironment()!=World.Environment.NETHER){
+        } else {
             if(s.stage>=2 && tick-s.lastTick<=plugin.num(checkName,"sequence-window-ticks",12)){
                 s.streak++;
                 if(s.streak>=Math.max(2,(int)plugin.num(checkName,"evidence-buffer",3))){
                     flag(p,"repeated rapid respawn-anchor charge/detonate sequence");
                     s.streak=0;
                 }
-            } else s.streak=Math.max(0,s.streak-1);
-            s.stage=0; s.lastTick=tick;
+                s.stage=0;
+            } else {
+                s.stage=1;
+                s.streak=Math.max(0,s.streak-1);
+            }
+            s.lastTick=tick; s.anchor=e.getClickedBlock().getLocation();
         }
     }
     @EventHandler public void slot(PlayerItemHeldEvent e){
