@@ -111,6 +111,12 @@ public final class AimAssistCheck extends CheckBase {
             return;
         }
 
+        int currentTick = player.getTicksLived();
+        if (currentTick == state.lastRotationTick) {
+            return; // Count at most one rotation sample per server tick.
+        }
+        state.lastRotationTick = currentTick;
+
         long now = System.nanoTime();
         long combatWindow = (long) plugin.num(checkName, "combat-window-ms", 1200.0)
                 * NANOS_PER_MILLI;
@@ -265,5 +271,6 @@ public final class AimAssistCheck extends CheckBase {
         private float lastPitchDelta;
         private double preRotationError;
         private int linearStreak;
+        private int lastRotationTick = Integer.MIN_VALUE;
     }
 }
