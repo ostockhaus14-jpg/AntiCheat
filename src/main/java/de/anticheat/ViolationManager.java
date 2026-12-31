@@ -38,7 +38,7 @@ public final class ViolationManager {
             Map.entry("timer", "Timer"),
             Map.entry("inventorymove", "InventoryMove"),
             Map.entry("aimassist", "AimAssist"),
-            Map.entry("macromovement", "MacroMovement"),
+            Map.entry("macromovement", "RoboticMovement"),
             Map.entry("inputmacro", "InputMacro"));
 
     public ViolationManager(AntiCheatPlugin plugin) {
@@ -124,7 +124,9 @@ public final class ViolationManager {
         }
 
         double max = plugin.num(check, "max-vl", 20);
-        if (cfg.getBoolean("punishment.enabled", true) && vl >= max) {
+        boolean kickOnMaxVl = cfg.getBoolean("checks." + check + ".kick-on-max-vl",
+                cfg.getBoolean("punishment.enabled", true));
+        if (kickOnMaxVl && vl >= max) {
             d.vl.remove(check);
             for (String cmd : cfg.getStringList("punishment.commands")) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd
@@ -133,6 +135,7 @@ public final class ViolationManager {
                         .replace("%vl%", String.format(Locale.ROOT, "%.1f", vl)));
             }
         }
-        return cfg.getBoolean("settings.setback", true);
+        return cfg.getBoolean("checks." + check + ".cancel-action",
+                cfg.getBoolean("settings.setback", true));
     }
 }
