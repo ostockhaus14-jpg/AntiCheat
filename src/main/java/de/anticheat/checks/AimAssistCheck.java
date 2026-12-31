@@ -61,6 +61,7 @@ public final class AimAssistCheck extends CheckBase {
         long snapWindow = (long) plugin.num(checkName, "snap-window-ms", 100.0) * NANOS_PER_MILLI;
 
         if (now - state.lastRotationNanos <= snapWindow
+                && target.getUniqueId().equals(state.lastRotationTargetId)
                 && Math.abs(state.lastYawDelta) >= snapYaw
                 && state.preRotationError >= plugin.num(checkName, "snap-min-before-error-degrees", 10.0)
                 && error <= maxSnapError) {
@@ -143,6 +144,7 @@ public final class AimAssistCheck extends CheckBase {
         state.lastYawDelta = yawDelta;
         state.lastPitchDelta = pitchDelta;
         state.preRotationError = beforeError;
+        state.lastRotationTargetId = target.getUniqueId();
         state.lastRotationNanos = now;
 
         if (targetMotion < requiredTargetMotion) {
@@ -254,6 +256,7 @@ public final class AimAssistCheck extends CheckBase {
         private final Deque<RotationSample> rotations = new ArrayDeque<>();
         private final Deque<Long> snapTimes = new ArrayDeque<>();
         private LivingEntity target;
+        private UUID lastRotationTargetId;
         private long lastCombatNanos;
         private long lastRotationNanos;
         private long lastLinearFlagNanos;
