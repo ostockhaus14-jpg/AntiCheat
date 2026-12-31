@@ -167,16 +167,28 @@ checks:
   autototem:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     # Zeitfenster in ms, das als "gleicher Tick" gilt
     window-ms: 50
   stunslam:
     enabled: true
     max-vl: 5
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     # Maximaler Abstand zwischen Axt- und Mace-Schlag (50 ms = 1 Tick)
     window-ms: 50
   fly:
     enabled: true
     max-vl: 5
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     # Zeitfenster in Ticks (20 = 1 Sekunde)
     hover-ticks: 60
     # Mindestens so viele Bloecke hoch oder runter innerhalb dieser Zeit
@@ -186,6 +198,10 @@ checks:
   reach:
     enabled: true
     max-vl: 6
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.0
     hitbox-expansion: 0.10
@@ -194,6 +210,10 @@ checks:
   killaura:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.0
     multiaura-window-ms: 50
@@ -213,6 +233,10 @@ checks:
   nofall:
     enabled: true
     max-vl: 5
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 300
     min-tps: 18.0
     minimum-fall-distance: 3.5
@@ -222,6 +246,10 @@ checks:
   speed:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.5
     buffer: 3
@@ -233,6 +261,10 @@ checks:
   scaffold:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 180
     min-tps: 18.5
     buffer: 3
@@ -243,6 +275,10 @@ checks:
   velocity:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 300
     min-tps: 18.0
     minimum-impulse: 0.18
@@ -253,6 +289,10 @@ checks:
   autoclicker:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.5
     max-cps: 22
@@ -266,6 +306,10 @@ checks:
   spider:
     enabled: true
     max-vl: 6
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.5
     climb-window-ms: 750
@@ -275,6 +319,10 @@ checks:
   jesus:
     enabled: true
     max-vl: 6
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.5
     buffer: 5
@@ -286,6 +334,10 @@ checks:
   fastplace:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 200
     min-tps: 18.5
     minimum-interval-ms: 45
@@ -294,6 +346,10 @@ checks:
   criticals:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.0
     legitimate-jump-delta: 0.20
@@ -308,6 +364,10 @@ checks:
   timer:
     enabled: true
     max-vl: 8
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 19.0
     max-movement-updates-per-second: 24
@@ -319,6 +379,10 @@ checks:
   inventorymove:
     enabled: true
     max-vl: 6
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: true
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.0
     grace-ticks: 2
@@ -332,6 +396,10 @@ checks:
   aimassist:
     enabled: true
     max-vl: 16
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: false
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: false
     max-ping-ms: 200
     min-tps: 19.0
     combat-window-ms: 1200
@@ -353,6 +421,10 @@ checks:
   macromovement:
     enabled: true
     max-vl: 16
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: false
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: false
     max-ping-ms: 250
     min-tps: 18.5
     loop-window-samples: 20
@@ -368,6 +440,10 @@ checks:
   inputmacro:
     enabled: true
     max-vl: 16
+    # Controls whether this check may cancel/set back the triggering action.
+    cancel-action: false
+    # Controls whether reaching max-vl executes punishment.commands.
+    kick-on-max-vl: false
     max-ping-ms: 250
     min-tps: 18.5
     window-intervals: 30
