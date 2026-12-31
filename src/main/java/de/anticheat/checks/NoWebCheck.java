@@ -8,7 +8,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerVelocityEvent;
-import org.bukkit.event.player.PlayerVelocityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
@@ -22,7 +21,7 @@ public final class NoWebCheck extends CheckBase {
         if(System.currentTimeMillis()<s.impulseExemptUntil){s.buffer=0;s.lastSafe=b.clone();return;}
         boolean web=a.getBlock().getType()==Material.COBWEB||b.getBlock().getType()==Material.COBWEB
                 ||b.clone().add(0,0.8,0).getBlock().getType()==Material.COBWEB;
-        if(!web){State s=state(p);s.buffer=0;s.lastSafe=b.clone();return;}
+        if(!web){s.buffer=0;s.lastSafe=b.clone();return;}
         double horizontal=Math.hypot(b.getX()-a.getX(),b.getZ()-a.getZ()),vertical=Math.abs(b.getY()-a.getY());
         if(horizontal>plugin.num(checkName,"max-horizontal-per-move",0.09)||vertical>plugin.num(checkName,"max-vertical-per-move",0.12))s.buffer++;else s.buffer=Math.max(0,s.buffer-1);
         if(s.buffer>=Math.max(3,(int)plugin.num(checkName,"buffer",4))){
@@ -32,7 +31,6 @@ public final class NoWebCheck extends CheckBase {
         }
     }
     private void reset(Player p){State s=state(p);s.buffer=0;s.lastSafe=p.getLocation().clone();}
-    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void velocity(PlayerVelocityEvent e){reset(e.getPlayer());}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void velocity(PlayerVelocityEvent e){State s=state(e.getPlayer());s.buffer=0;s.impulseExemptUntil=System.currentTimeMillis()+900L;s.lastSafe=e.getPlayer().getLocation().clone();}
     @EventHandler public void quit(PlayerQuitEvent e){plugin.data(e.getPlayer()).clearState("noweb");}
     @EventHandler public void teleport(PlayerTeleportEvent e){plugin.data(e.getPlayer()).clearState("noweb");}
