@@ -63,3 +63,11 @@ applied without re-registering listeners.
 ModDetector output is sourced from the existing passive `ModDetectorManager`
 scan cache. Brand/channel metadata is client-provided and may be absent or
 spoofed; it is not proof by itself that a modification is installed.
+
+## Existing server configuration upgrades
+
+On AntiCheat startup and `/anticheat reload`, Bukkit's shipped config defaults
+are merged into the existing `config.yml` and saved. Existing administrator
+values are preserved; only missing keys such as the new per-check policy flags
+are filled in. This prevents older installations from silently missing the
+new settings.
