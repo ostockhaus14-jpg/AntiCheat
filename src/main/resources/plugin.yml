@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.5.0
+version: 1.6.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
@@ -196,6 +196,15 @@ permissions:
   glowac.report.inventorymove:
     description: InventoryMove-Check-Meldungen erhalten
     default: op
+  glowac.report.aimassist:
+    description: AimAssist-Check-Meldungen erhalten
+    default: op
+  glowac.report.macromovement:
+    description: MacroMovement-Check-Meldungen erhalten
+    default: op
+  glowac.report.inputmacro:
+    description: InputMacro-Check-Meldungen erhalten
+    default: op
   glowac.report.*:
     description: Alle Meldungen erhalten
     default: op
@@ -217,6 +226,9 @@ permissions:
       glowac.report.criticals: true
       glowac.report.timer: true
       glowac.report.inventorymove: true
+      glowac.report.aimassist: true
+      glowac.report.macromovement: true
+      glowac.report.inputmacro: true
   glowac.bypass:
     description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
     default: false
