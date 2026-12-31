@@ -11,6 +11,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
@@ -22,6 +23,16 @@ public final class FastBowCheck extends CheckBase {
         Material m=e.getItem()==null?Material.AIR:e.getItem().getType();if(m==Material.BOW){State s=state(p);s.bowStart=Bukkit.getCurrentTick();}
         if(m==Material.SHIELD){State s=state(p);s.shieldLowerTick=-1;}
     }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void trackShieldLower(PlayerMoveEvent e){
+        Player p=e.getPlayer();
+        if(!enabled(p))return;
+        State s=state(p);
+        boolean blocking=p.isBlocking();
+        if(s.wasBlocking && !blocking)s.shieldLowerTick=Bukkit.getCurrentTick();
+        s.wasBlocking=blocking;
+    }
+
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void launch(ProjectileLaunchEvent e){
         if(!(e.getEntity() instanceof AbstractArrow)||!(e.getEntity().getShooter() instanceof Player p)||!enabled(p)||networkUnstable(p))return;
@@ -43,5 +54,5 @@ public final class FastBowCheck extends CheckBase {
     private State state(Player p){return plugin.data(p).state("fastbow",State::new);}
     @EventHandler public void quit(PlayerQuitEvent e){plugin.data(e.getPlayer()).clearState("fastbow");}
     @EventHandler public void teleport(PlayerTeleportEvent e){plugin.data(e.getPlayer()).clearState("fastbow");}
-    private static final class State{int bowStart,shieldLowerTick,fastBowStreak,shieldHits;}
+    private static final class State{int bowStart,shieldLowerTick,fastBowStreak,shieldHits;boolean wasBlocking;}
 }
