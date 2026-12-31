@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * identical movement/action windows with closely matching event timing, then
  * combines that evidence with repeated grid-like turns or yaw locking.
  *
- * It reports only; it does not cancel movement or block interactions.
+ * It reports by default; movement cancellation can be enabled per check.
  */
 public final class MacroMovementCheck extends CheckBase {
 
@@ -43,7 +43,7 @@ public final class MacroMovementCheck extends CheckBase {
         super(plugin, "macromovement");
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
         Location from = event.getFrom();
@@ -151,9 +151,11 @@ public final class MacroMovementCheck extends CheckBase {
                 && now - state.lastFlagNanos >= cooldown) {
             state.lastFlagNanos = now;
             state.repeatedLoops = 0;
-            flag(player, 0.5, String.format(java.util.Locale.ROOT,
+            if (flag(player, 0.5, String.format(java.util.Locale.ROOT,
                     "repeating movement loop grid-ratio=%.3f snap-turns=%d samples-per-loop=%d",
-                    gridRatio, state.snapTurns.size(), loopSize));
+                    gridRatio, state.snapTurns.size(), loopSize))) {
+                event.setCancelled(true);
+            }
         }
     }
 
