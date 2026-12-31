@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.6.0
+version: 1.7.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
