@@ -1,5 +1,5 @@
 name: ModTools
-version: 1.7.0
+version: 1.8.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
@@ -205,6 +205,36 @@ permissions:
   glowac.report.inputmacro:
     description: InputMacro-Check-Meldungen erhalten
     default: op
+  glowac.report.autocrystal:
+    description: autocrystal Check-Meldungen erhalten
+    default: op
+  glowac.report.anchoraura:
+    description: anchoraura Check-Meldungen erhalten
+    default: op
+  glowac.report.autoconsume:
+    description: autoconsume Check-Meldungen erhalten
+    default: op
+  glowac.report.noslowdown:
+    description: noslowdown Check-Meldungen erhalten
+    default: op
+  glowac.report.noweb:
+    description: noweb Check-Meldungen erhalten
+    default: op
+  glowac.report.airstrafe:
+    description: airstrafe Check-Meldungen erhalten
+    default: op
+  glowac.report.boatfly:
+    description: boatfly Check-Meldungen erhalten
+    default: op
+  glowac.report.keepsprint:
+    description: keepsprint Check-Meldungen erhalten
+    default: op
+  glowac.report.fastbow:
+    description: fastbow Check-Meldungen erhalten
+    default: op
+  glowac.report.ghosthand:
+    description: ghosthand Check-Meldungen erhalten
+    default: op
   glowac.report.*:
     description: Alle Meldungen erhalten
     default: op
@@ -229,6 +259,16 @@ permissions:
       glowac.report.aimassist: true
       glowac.report.macromovement: true
       glowac.report.inputmacro: true
+      glowac.report.autocrystal: true
+      glowac.report.anchoraura: true
+      glowac.report.autoconsume: true
+      glowac.report.noslowdown: true
+      glowac.report.noweb: true
+      glowac.report.airstrafe: true
+      glowac.report.boatfly: true
+      glowac.report.keepsprint: true
+      glowac.report.fastbow: true
+      glowac.report.ghosthand: true
   glowac.bypass:
     description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
     default: false
