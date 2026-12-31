@@ -1,6 +1,9 @@
 package de.anticheat;
 
+import de.anticheat.checks.AimAssistCheck;
 import de.anticheat.checks.AutoClickerCheck;
+import de.anticheat.checks.InputMacroCheck;
+import de.anticheat.checks.MacroMovementCheck;
 import de.anticheat.checks.CriticalsCheck;
 import de.anticheat.checks.FastPlaceCheck;
 import de.anticheat.checks.InventoryMoveCheck;
@@ -58,6 +61,9 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
         pm.registerEvents(new CriticalsCheck(this), this);
         pm.registerEvents(new TimerCheck(this), this);
         pm.registerEvents(new InventoryMoveCheck(this), this);
+        pm.registerEvents(new AimAssistCheck(this), this);
+        pm.registerEvents(new MacroMovementCheck(this), this);
+        pm.registerEvents(new InputMacroCheck(this), this);
 
         FlyCheck fly = new FlyCheck(this);
         pm.registerEvents(fly, this);
