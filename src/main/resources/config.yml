@@ -456,3 +456,110 @@ checks:
     evidence-windows: 2
     evaluation-stride: 5
     flag-cooldown-ms: 6000
+
+  # ---- Advanced PvP, movement and interaction checks (conservative defaults) ----
+  autocrystal:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    minimum-place-detonate-ticks: 1
+    evidence-buffer: 4
+
+  anchoraura:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    sequence-window-ticks: 12
+    evidence-buffer: 3
+
+  autoconsume:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    minimum-vanilla-ratio: 0.70
+    quick-switch-window-ticks: 2
+    evidence-buffer: 3
+
+  noslowdown:
+    enabled: true
+    max-vl: 10
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 200
+    min-tps: 19.0
+    max-using-speed-per-move: 0.19
+    buffer: 5
+
+  noweb:
+    enabled: true
+    max-vl: 10
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    max-horizontal-per-move: 0.09
+    max-vertical-per-move: 0.12
+    buffer: 4
+
+  airstrafe:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    minimum-air-speed: 0.22
+    direction-dot-threshold: -0.65
+    momentum-retention: 0.92
+    buffer: 4
+
+  boatfly:
+    enabled: true
+    max-vl: 10
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    ascending-ticks: 10
+
+  keepsprint:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    hit-window-ticks: 8
+    minimum-sprint-speed: 0.18
+    evidence-buffer: 8
+    maximum-repeat-interval-ticks: 4
+    toggle-repeat-buffer: 5
+
+  fastbow:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 19.0
+    minimum-bow-charge-ticks: 20
+    evidence-buffer: 3
+    shield-attack-window-ticks: 5
+    shield-evidence-buffer: 3
+
+  ghosthand:
+    enabled: true
+    max-vl: 8
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 250
+    min-tps: 18.0
