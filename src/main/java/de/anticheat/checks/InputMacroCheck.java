@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * toggles, and block breaks. Very low variance is not proof of an external
  * macro: the server observes event-dispatch time, not the physical input time.
  * This check therefore requires multiple stable windows and is alert/VL-only
- * unless cancel-actions is explicitly enabled in config.yml.
+ * cancellation is controlled by the shared per-check cancel-action setting.
  */
 public final class InputMacroCheck extends CheckBase {
 
@@ -124,12 +124,12 @@ public final class InputMacroCheck extends CheckBase {
 
         state.lastFlagNanos = now;
         state.suspiciousWindows = 0;
-        boolean setback = flag(player, 0.5, String.format(java.util.Locale.ROOT,
+        boolean cancelAction = flag(player, 0.5, String.format(java.util.Locale.ROOT,
                 "%s interval mean=%.2fms stddev=%.3fms cv=%.4f excess-kurtosis=%.3f n=%d",
                 type.label, stats.meanMs, stats.stdDevMs, stats.coefficientOfVariation,
                 stats.excessKurtosis, stats.samples));
 
-        if (plugin.getConfig().getBoolean("checks.inputmacro.cancel-actions", false) && setback) {
+        if (cancelAction) {
             event.setCancelled(true);
         }
     }
