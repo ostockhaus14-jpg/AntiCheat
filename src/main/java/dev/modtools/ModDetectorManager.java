@@ -252,7 +252,7 @@ public final class ModDetectorManager implements PluginMessageListener {
 
     private void handleChannelList(Player player, byte[] payload, boolean unregister) {
         String body = new String(payload, StandardCharsets.UTF_8);
-        String[] channels = body.split("\u0000");
+        String[] channels = body.split(Pattern.quote(String.valueOf((char) 0)));
         PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
 
         for (String raw : channels) {
@@ -353,7 +353,7 @@ public final class ModDetectorManager implements PluginMessageListener {
             shift += 7;
         }
 
-        return new String(data, StandardCharsets.UTF_8).replace("\u0000", "").trim();
+        return new String(data, StandardCharsets.UTF_8).replace(String.valueOf((char) 0), "").trim();
     }
 
     private static String safe(String value) {
