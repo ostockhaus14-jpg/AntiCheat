@@ -75,7 +75,7 @@ commands:
   anticheat:
     description: Anticheat-Verwaltung
     aliases: [ac]
-    usage: /<command> <alerts|info|reset|reload>
+    usage: /<command> <alerts|checks|toggle|setvl|info|reset|reload>
     permission: anticheat.alerts
   moddetector:
     description: Passive Erkennung gemeldeter Client-Mods und Launcher
@@ -239,8 +239,10 @@ permissions:
     description: /ac nutzen (alerts, info)
     default: op
   anticheat.admin:
-    description: /ac reload und /ac reset
+    description: Darf alle GlowAC-Check-Einstellungen, Spielerinfos und Reload-Befehle verwalten.
     default: op
+    children:
+      anticheat.alerts: true
   moddetector.alerts:
     description: Erhaelt passive ModDetector-Meldungen
     default: op
