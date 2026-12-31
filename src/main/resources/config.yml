@@ -103,6 +103,9 @@ report:
     aura: DIAMOND_SWORD
     reach: DIAMOND_SWORD
     autoclicker: IRON_SWORD
+    aimassist: IRON_SWORD
+    macromovement: COMPASS
+    inputmacro: REDSTONE
     spider: FEATHER
     jesus: WATER_BUCKET
     fastplace: BRICK
@@ -324,3 +327,58 @@ checks:
     pitch-delta: 1.0
     buffer: 3
     close-inventory-on-violation: true
+
+  # ---- Advanced heuristic / automation checks (alert + VL only by default) ----
+  aimassist:
+    enabled: true
+    max-vl: 16
+    max-ping-ms: 200
+    min-tps: 19.0
+    combat-window-ms: 1200
+    active-attack-window-ms: 500
+    target-min-horizontal-motion: 0.015
+    maximum-lock-error-degrees: 5.0
+    minimum-yaw-delta-degrees: 0.03
+    linear-window-samples: 12
+    maximum-yaw-stddev-degrees: 0.025
+    maximum-pitch-stddev-degrees: 0.035
+    linear-buffer: 16
+    snap-min-yaw-degrees: 35.0
+    snap-min-before-error-degrees: 10.0
+    snap-max-error-degrees: 0.75
+    snap-window-ms: 100
+    snap-buffer: 4
+    flag-cooldown-ms: 2500
+
+  macromovement:
+    enabled: true
+    max-vl: 16
+    max-ping-ms: 250
+    min-tps: 18.5
+    loop-window-samples: 20
+    maximum-loop-interval-difference-ms: 5.0
+    repeated-loop-buffer: 2
+    turn-angle-tolerance-degrees: 1.0
+    snap-turn-buffer: 2
+    grid-yaw-tolerance-degrees: 0.03
+    minimum-grid-lock-ratio: 0.95
+    distance-quantum: 0.05
+    flag-cooldown-ms: 5000
+
+  inputmacro:
+    enabled: true
+    max-vl: 16
+    max-ping-ms: 250
+    min-tps: 18.5
+    window-intervals: 30
+    minimum-interval-samples: 25
+    maximum-stddev-ms: 3.0
+    maximum-coefficient-of-variation: 0.02
+    minimum-mean-interval-ms: 50.0
+    maximum-mean-interval-ms: 2000.0
+    minimum-excess-kurtosis: -2.0
+    evidence-windows: 2
+    evaluation-stride: 5
+    flag-cooldown-ms: 6000
+    # false = only add VL and alert; true = cancel the triggering action after confirmation
+    cancel-actions: false
