@@ -6,11 +6,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.messaging.Messenger;
-import org.bukkit.plugin.messaging.PluginMessageListener;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -27,23 +25,18 @@ import java.util.regex.PatternSyntaxException;
 /**
  * Passive client-signal detector.
  *
- * It never opens a client screen and never sends translation/keybind probes.
- * Only client brand and client-announced plugin channels are inspected.
+ * Reads only Paper's client brand and the plugin channels announced by the
+ * connected client. It never sends probes or opens any client-side screen.
  */
-public final class ModDetectorManager implements PluginMessageListener {
-
-    private static final String BRAND_CHANNEL = "minecraft:brand";
-    private static final String REGISTER_CHANNEL = "minecraft:register";
-    private static final String UNREGISTER_CHANNEL = "minecraft:unregister";
+public final class ModDetectorManager {
 
     private final AntiCheatPlugin plugin;
-    private final Messenger messenger;
     private final File databaseFile;
-    private final Set<String> registeredChannels = ConcurrentHashMap.newKeySet();
     private final Map<UUID, PlayerScan> scans = new ConcurrentHashMap<>();
     private final Set<UUID> alertsDisabled = ConcurrentHashMap.newKeySet();
     private final List<ModRule> rules = new ArrayList<>();
 
+    private BukkitTask pollTask;
     private boolean started;
     private boolean enabled = true;
     private boolean notifyConsole = true;
@@ -52,7 +45,6 @@ public final class ModDetectorManager implements PluginMessageListener {
 
     public ModDetectorManager(AntiCheatPlugin plugin) {
         this.plugin = plugin;
-        this.messenger = plugin.getServer().getMessenger();
         this.databaseFile = new File(plugin.getDataFolder(), "moddetector.yml");
     }
 
@@ -62,28 +54,21 @@ public final class ModDetectorManager implements PluginMessageListener {
         }
 
         reload();
-        registerCoreChannel(BRAND_CHANNEL);
-        registerCoreChannel(REGISTER_CHANNEL);
-        registerCoreChannel(UNREGISTER_CHANNEL);
         started = true;
 
-        // Brand- und Channel-Daten koennen bei einem Plugin-Reload bereits vorliegen.
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
-            recheck(player, scan);
-        }
+        // Start on the next server tick and read the connection state regularly.
+        // This is read-only: no plugin message is sent to the client.
+        pollPlayers();
+        pollTask = Bukkit.getScheduler().runTaskTimer(plugin, this::pollPlayers, 1L, 10L);
+
         plugin.getLogger().info("ModDetector gestartet (passiv, ohne Client-UI oder aktive Probes).");
     }
 
     public void stop() {
-        for (String channel : new ArrayList<>(registeredChannels)) {
-            try {
-                messenger.unregisterIncomingPluginChannel(plugin, channel, this);
-            } catch (IllegalArgumentException ignored) {
-                // Der Channel wurde zwischenzeitlich bereits entfernt.
-            }
+        if (pollTask != null) {
+            pollTask.cancel();
+            pollTask = null;
         }
-        registeredChannels.clear();
         scans.clear();
         alertsDisabled.clear();
         started = false;
@@ -98,6 +83,9 @@ public final class ModDetectorManager implements PluginMessageListener {
         enabled = config.getBoolean("enabled", true);
         notifyConsole = config.getBoolean("notifications.console", true);
         notifyPermission = config.getString("notifications.permission", "moddetector.alerts");
+        if (notifyPermission == null || notifyPermission.isBlank()) {
+            notifyPermission = "moddetector.alerts";
+        }
         maxChannelsPerPlayer = Math.max(0, Math.min(512,
                 config.getInt("limits.max-announced-channels-per-player", 128)));
 
@@ -128,8 +116,8 @@ public final class ModDetectorManager implements PluginMessageListener {
                 try {
                     source = SignalSource.valueOf(String.valueOf(sourceValue).toUpperCase(Locale.ROOT));
                 } catch (IllegalArgumentException exception) {
-                    // TRANSLATE / KEYBIND / METEOR_VARIANT deliberately remain unsupported:
-                    // they require active client queries and would violate the no-UI policy.
+                    // TRANSLATE / KEYBIND / METEOR_VARIANT require active client
+                    // queries and are deliberately excluded by the no-UI rule.
                     plugin.getLogger().fine("ModDetector ueberspringt nicht-passive Signalquelle bei " + id);
                     continue;
                 }
@@ -149,7 +137,8 @@ public final class ModDetectorManager implements PluginMessageListener {
                 List<Pattern> patterns = new ArrayList<>();
                 for (String expression : expressions) {
                     try {
-                        patterns.add(Pattern.compile(expression, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE));
+                        patterns.add(Pattern.compile(expression,
+                                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE));
                     } catch (PatternSyntaxException exception) {
                         plugin.getLogger().warning("Ungueltiges ModDetector-Muster bei " + id + ": " + expression);
                     }
@@ -165,11 +154,49 @@ public final class ModDetectorManager implements PluginMessageListener {
         }
 
         plugin.getLogger().info("ModDetector-Datenbank geladen: " + rules.size() + " passive Regeln.");
+
         if (started) {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
+            for (PlayerScan scan : scans.values()) {
                 scan.hits.clear();
-                recheck(player, scan);
+            }
+            pollPlayers(false);
+        }
+    }
+
+    private void pollPlayers() {
+        pollPlayers(true);
+    }
+
+    private void pollPlayers(boolean notify) {
+        if (!enabled) {
+            return;
+        }
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (plugin.isBypassed(player)) {
+                continue;
+            }
+
+            PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
+
+            // Paper exposes the brand directly; null means that the client did
+            // not provide one. The value is supplied by the client and can be spoofed.
+            String brand = player.getClientBrandName();
+            if (brand != null && !brand.isBlank()) {
+                brand = safe(brand);
+                if (!brand.equals(scan.brand)) {
+                    scan.brand = brand;
+                }
+                evaluate(player, scan, SignalSource.BRAND, brand, notify);
+            }
+
+            // This set contains channels the client announced that it listens to.
+            // Copy it before iterating so the detector never mutates Paper's view.
+            Set<String> announcedChannels = new LinkedHashSet<>(player.getListeningPluginChannels());
+            scan.channels.retainAll(announcedChannels);
+
+            for (String channel : announcedChannels) {
+                observeChannel(player, scan, channel, notify);
             }
         }
     }
@@ -197,7 +224,7 @@ public final class ModDetectorManager implements PluginMessageListener {
 
         lines.add("&7Client-Brand: &f" + safe(scan.brand.isBlank() ? "unbekannt" : scan.brand));
         lines.add("&7Gemeldete Plugin-Channels: &f" + scan.channels.size());
-        lines.add("&7Erste Signale werden nur passiv ausgewertet; keine GUI-Probes.");
+        lines.add("&7Erkennung: nur passive Paper-Verbindungsdaten; keine GUI-Probes.");
 
         if (scan.hits.isEmpty()) {
             lines.add("&aKeine bekannten passiven Mod-Signale erkannt.");
@@ -215,103 +242,35 @@ public final class ModDetectorManager implements PluginMessageListener {
         return lines;
     }
 
-    @Override
-    public void onPluginMessageReceived(String channel, Player player, byte[] message) {
-        if (!enabled || plugin.isBypassed(player)) {
-            return;
-        }
-
-        if (BRAND_CHANNEL.equals(channel)) {
-            String brand = decodeBrand(message);
-            if (!brand.isBlank()) {
-                PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
-                scan.brand = brand;
-                evaluate(player, scan, SignalSource.BRAND, brand, true);
-            }
-            return;
-        }
-
-        if (REGISTER_CHANNEL.equals(channel) || "REGISTER".equalsIgnoreCase(channel)) {
-            handleChannelList(player, message, false);
-            return;
-        }
-
-        if (UNREGISTER_CHANNEL.equals(channel) || "UNREGISTER".equalsIgnoreCase(channel)) {
-            handleChannelList(player, message, true);
-            return;
-        }
-
-        observeChannel(player, channel);
-    }
-
-    private void registerCoreChannel(String channel) {
-        if (registeredChannels.add(channel)) {
-            messenger.registerIncomingPluginChannel(plugin, channel, this);
-        }
-    }
-
-    private void handleChannelList(Player player, byte[] payload, boolean unregister) {
-        String body = new String(payload, StandardCharsets.UTF_8);
-        String[] channels = body.split(Pattern.quote(String.valueOf((char) 0)));
-        PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
-
-        for (String raw : channels) {
-            String channel = raw.trim();
-            if (channel.isEmpty()) {
-                continue;
-            }
-
-            if (unregister) {
-                scan.channels.remove(channel);
-            } else {
-                scan.channels.add(channel);
-                observeChannel(player, channel);
-            }
-        }
-    }
-
-    private void observeChannel(Player player, String channel) {
+    private void observeChannel(Player player, PlayerScan scan, String channel, boolean notify) {
         if (channel == null || channel.isBlank()) {
             return;
         }
 
-        PlayerScan scan = scans.computeIfAbsent(player.getUniqueId(), ignored -> new PlayerScan());
         if (!scan.channels.contains(channel) && scan.channels.size() >= maxChannelsPerPlayer) {
             return;
         }
+
         scan.channels.add(channel);
-        evaluate(player, scan, SignalSource.CHANNEL, channel, true);
+        evaluate(player, scan, SignalSource.CHANNEL, channel, notify);
     }
 
-    private boolean evaluate(Player player, PlayerScan scan, SignalSource source, String value, boolean notify) {
-        boolean anyMatch = false;
+    private void evaluate(Player player, PlayerScan scan, SignalSource source, String value, boolean notify) {
         for (ModRule rule : rules) {
             for (SignalRule signal : rule.signals) {
                 if (signal.source != source || !signal.matches(value)) {
                     continue;
                 }
-                anyMatch = true;
+
                 Hit hit = scan.hits.computeIfAbsent(rule.id,
                         ignored -> new Hit(rule.displayName, rule.category));
                 boolean newSource = hit.sources.add(source.name());
                 hit.values.add(safe(value));
+
                 if (newSource && notify) {
                     alertStaff(player, hit, source);
                 }
             }
-        }
-        return anyMatch;
-    }
-
-    private void recheck(Player player, PlayerScan scan) {
-        if (!enabled || plugin.isBypassed(player)) {
-            return;
-        }
-        if (!scan.brand.isBlank()) {
-            evaluate(player, scan, SignalSource.BRAND, scan.brand, false);
-        }
-        for (String channel : scan.channels) {
-            evaluate(player, scan, SignalSource.CHANNEL, channel, false);
         }
     }
 
@@ -331,29 +290,6 @@ public final class ModDetectorManager implements PluginMessageListener {
             plugin.getLogger().info(LegacyComponentSerializer.legacyAmpersand().serialize(component)
                     .replaceAll("&[0-9a-fk-or]", ""));
         }
-    }
-
-    private String decodeBrand(byte[] data) {
-        if (data.length == 0) {
-            return "";
-        }
-
-        int index = 0;
-        int length = 0;
-        int shift = 0;
-        while (index < data.length && shift < 35) {
-            int current = data[index++] & 0xFF;
-            length |= (current & 0x7F) << shift;
-            if ((current & 0x80) == 0) {
-                if (length >= 0 && length <= data.length - index) {
-                    return new String(data, index, length, StandardCharsets.UTF_8).trim();
-                }
-                break;
-            }
-            shift += 7;
-        }
-
-        return new String(data, StandardCharsets.UTF_8).replace(String.valueOf((char) 0), "").trim();
     }
 
     private static String safe(String value) {
