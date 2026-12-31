@@ -71,6 +71,11 @@ public final class MacroMovementCheck extends CheckBase {
         }
 
         MovementState state = states.computeIfAbsent(player.getUniqueId(), ignored -> new MovementState());
+        int currentTick = player.getTicksLived();
+        if (currentTick == state.lastMovementTick) {
+            return; // Keep one active movement sample per server tick.
+        }
+        state.lastMovementTick = currentTick;
         long now = System.nanoTime();
 
         double directionRadians = Math.atan2(dz, dx);
@@ -263,5 +268,6 @@ public final class MacroMovementCheck extends CheckBase {
         private long totalSamples;
         private int pendingAction;
         private int repeatedLoops;
+        private int lastMovementTick = Integer.MIN_VALUE;
     }
 }
