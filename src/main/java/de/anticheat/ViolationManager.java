@@ -39,7 +39,17 @@ public final class ViolationManager {
             Map.entry("inventorymove", "InventoryMove"),
             Map.entry("aimassist", "AimAssist"),
             Map.entry("macromovement", "RoboticMovement"),
-            Map.entry("inputmacro", "InputMacro"));
+            Map.entry("inputmacro", "InputMacro"),
+            Map.entry("autocrystal", "AutoCrystal"),
+            Map.entry("anchoraura", "AnchorAura"),
+            Map.entry("autoconsume", "AutoConsume"),
+            Map.entry("noslowdown", "NoSlowdown"),
+            Map.entry("noweb", "NoWeb"),
+            Map.entry("airstrafe", "AirStrafe"),
+            Map.entry("boatfly", "BoatFly"),
+            Map.entry("keepsprint", "KeepSprint"),
+            Map.entry("fastbow", "FastBow"),
+            Map.entry("ghosthand", "GhostHand"));
 
     public ViolationManager(AntiCheatPlugin plugin) {
         this.plugin = plugin;
