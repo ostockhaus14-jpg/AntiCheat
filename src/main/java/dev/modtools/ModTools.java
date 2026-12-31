@@ -131,6 +131,13 @@ public final class ModTools extends AntiCheatPlugin {
     }
 
     @Override
+    public List<String> clientInfoLines(Player player) {
+        return modDetectorManager != null
+                ? modDetectorManager.infoLines(player)
+                : List.of("&7ModDetector wurde noch nicht gestartet.");
+    }
+
+    @Override
     public String nameOf(Player p) {
         return nickManager != null ? nickManager.realName(p) : p.getName();
     }
