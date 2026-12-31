@@ -36,5 +36,5 @@ public final class NoSlowdownCheck extends CheckBase {
     @EventHandler public void quit(PlayerQuitEvent e){plugin.data(e.getPlayer()).clearState("noslowdown");}
     @EventHandler public void teleport(PlayerTeleportEvent e){plugin.data(e.getPlayer()).clearState("noslowdown");}
     private State state(Player p){return plugin.data(p).state("noslowdown",State::new);}
-    private static final class State{int buffer,tick=-1;Location lastSafe;}
+    private static final class State{int buffer;long tick=-1L;Location lastSafe;}
 }
