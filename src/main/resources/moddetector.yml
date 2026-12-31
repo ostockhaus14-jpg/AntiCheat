@@ -1,0 +1,258 @@
+# GlowAC passive ModDetector database
+#
+# IMPORTANT: This file only uses BRAND and CHANNEL signals.
+# It never opens a sign, book, inventory, chat prompt or other client UI.
+# TRANSLATE, KEYBIND and client-variant probes are intentionally not used.
+# Therefore this cannot enumerate every installed mod or identify every launcher.
+#
+# A matching brand/channel is client-reported and can be spoofed. Confidence:
+#   NIEDRIG  = brand only
+#   MITTEL   = announced plugin channel
+#   HOCH     = same entry matched both sources
+# All results are alert-only. No automatic kick or ban is performed.
+
+enabled: true
+
+notifications:
+  console: true
+  permission: moddetector.alerts
+
+limits:
+  max-dynamic-channels: 128
+
+mods:
+
+  # CHEAT CLIENTS - only entries with passive signatures are listed here.
+  wurst:
+    display-name: "Wurst Client"
+    category: CHEAT
+    signals:
+      - source: CHANNEL
+        matches: ["^wurst:", "^wurstclient:"]
+
+  impact:
+    display-name: "Impact Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^impact"]
+
+  liquidbounce:
+    display-name: "LiquidBounce"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["liquidbounce"]
+
+  sigma:
+    display-name: "Sigma Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^sigma"]
+
+  vape:
+    display-name: "Vape"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^vape"]
+
+  doomsday:
+    display-name: "Doomsday Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["doomsday"]
+
+  rusherhack:
+    display-name: "RusherHack"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["rusher"]
+
+  aristois:
+    display-name: "Aristois"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["aristois"]
+
+  inertia:
+    display-name: "Inertia Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^inertia"]
+
+  salhack:
+    display-name: "SalHack"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["salhack"]
+
+  konas:
+    display-name: "Konas Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^konas"]
+
+  rise:
+    display-name: "Rise Client"
+    category: CHEAT
+    signals:
+      - source: BRAND
+        matches: ["^rise(?:client)?$"]
+
+  freecam:
+    display-name: "Freecam (Fabric)"
+    category: CHEAT
+    signals:
+      - source: CHANNEL
+        matches: ["^freecam(?::|_)"]
+
+  # SUSPICIOUS / DUAL-USE MODS
+  forgehax:
+    display-name: "ForgeHax"
+    category: SUSPICIOUS
+    signals:
+      - source: CHANNEL
+        matches: ["^forgehax:"]
+
+  hyperium:
+    display-name: "Hyperium"
+    category: SUSPICIOUS
+    signals:
+      - source: BRAND
+        matches: ["hyperium"]
+
+  world-downloader:
+    display-name: "WorldDownloader"
+    category: SUSPICIOUS
+    signals:
+      - source: CHANNEL
+        matches: ["^wdl:"]
+
+  viafabricplus:
+    display-name: "ViaFabricPlus"
+    category: SUSPICIOUS
+    signals:
+      - source: CHANNEL
+        matches: ["^viafabricplus:"]
+
+  # LAUNCHERS / ALTERNATIVE CLIENTS
+  lunar:
+    display-name: "Lunar Client"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^lunar"]
+
+  badlion:
+    display-name: "Badlion Client"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^badlion", "^blc"]
+
+  feather:
+    display-name: "Feather Client"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^feather"]
+
+  salwyrr:
+    display-name: "Salwyrr Client"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^salwyrr"]
+
+  prismlauncher:
+    display-name: "Prism / PolyMC"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^prismlauncher", "^polymc"]
+
+  labymod:
+    display-name: "LabyMod"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^labymod"]
+
+  geyser:
+    display-name: "Geyser / Bedrock Bridge"
+    category: LAUNCHER
+    signals:
+      - source: BRAND
+        matches: ["^geyser"]
+
+  # LEGITIMATE UTILITY / PERFORMANCE MODS
+  sodium:
+    display-name: "Sodium"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^sodium:"]
+
+  iris:
+    display-name: "Iris Shaders"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^iris:"]
+
+  xaero-minimap:
+    display-name: "Xaero's Minimap"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^xaero(_|:)?minimap"]
+
+  xaero-worldmap:
+    display-name: "Xaero's World Map"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^xaero(_|:)?worldmap"]
+
+  replaymod:
+    display-name: "ReplayMod"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^replaymod:"]
+
+  optifine:
+    display-name: "OptiFine"
+    category: UTILITY
+    signals:
+      - source: BRAND
+        matches: ["optifine"]
+
+  fabric:
+    display-name: "Fabric Loader"
+    category: UTILITY
+    signals:
+      - source: BRAND
+        matches: ["^fabric"]
+
+  forge:
+    display-name: "Forge / NeoForge Loader"
+    category: UTILITY
+    signals:
+      - source: BRAND
+        matches: ["^forge", "^neoforge", "^fml,"]
+
+  distant-horizons:
+    display-name: "Distant Horizons"
+    category: UTILITY
+    signals:
+      - source: CHANNEL
+        matches: ["^distant_horizons:", "^ldi:"]

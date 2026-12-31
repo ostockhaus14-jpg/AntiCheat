@@ -77,6 +77,10 @@ commands:
     aliases: [ac]
     usage: /<command> <alerts|info|reset|reload>
     permission: anticheat.alerts
+  moddetector:
+    description: Passive Erkennung gemeldeter Client-Mods und Launcher
+    aliases: [md]
+    usage: /<command> <alerts|info <Spieler>|reload>
 permissions:
   modtools.*:
     description: Alle ModTools-Rechte
@@ -172,4 +176,10 @@ permissions:
     default: op
   anticheat.admin:
     description: /ac reload und /ac reset
+    default: op
+  moddetector.alerts:
+    description: Erhaelt passive ModDetector-Meldungen
+    default: op
+  moddetector.admin:
+    description: Darf den ModDetector konfigurieren und Spielerinformationen ansehen
     default: op

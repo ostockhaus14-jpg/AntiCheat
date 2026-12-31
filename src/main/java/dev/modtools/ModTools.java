@@ -19,6 +19,7 @@ public final class ModTools extends AntiCheatPlugin {
     private NickManager nickManager;
     private VanishManager vanishManager;
     private ReportManager reportManager;
+    private ModDetectorManager modDetectorManager;
 
     @Override
     public void onEnable() {
@@ -64,6 +65,10 @@ public final class ModTools extends AntiCheatPlugin {
         register("report", new ReportCommand(this, reportManager));
         register("reportdash", new ReportdashCommand(reportGui));
 
+        modDetectorManager = new ModDetectorManager(this);
+        modDetectorManager.start();
+        register("moddetector", new ModDetectorCommand(modDetectorManager));
+
         getServer().getPluginManager().registerEvents(new MuteListener(this, muteManager), this);
         getServer().getPluginManager().registerEvents(new BanListener(banManager), this);
         getServer().getPluginManager().registerEvents(new VpnListener(this, new VpnDetector(this), ipLog), this);
@@ -98,6 +103,9 @@ public final class ModTools extends AntiCheatPlugin {
 
     @Override
     public void onDisable() {
+        if (modDetectorManager != null) {
+            modDetectorManager.stop();
+        }
         disableAntiCheat();
         if (muteManager != null) {
             muteManager.save();
