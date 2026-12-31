@@ -23,6 +23,7 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -125,6 +126,11 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
 
     public double num(String check, String key, double def) {
         return getConfig().getDouble("checks." + check + "." + key, def);
+    }
+
+    /** Optional extension hook for passive client metadata shown by /ac info. */
+    public List<String> clientInfoLines(Player player) {
+        return List.of("&7ModDetector-Informationen sind nicht verfuegbar.");
     }
 
     public long lastStall() {
