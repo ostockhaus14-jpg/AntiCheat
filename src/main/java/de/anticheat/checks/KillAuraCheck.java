@@ -201,7 +201,7 @@ public final class KillAuraCheck extends CheckBase {
     }
 
     private void scheduleNoSwingSample(Player player, CombatState state) {
-        int sequenceAtAttack = state.swingSequence;
+        long sequenceAtAttack = state.swingSequence;
         org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
 
