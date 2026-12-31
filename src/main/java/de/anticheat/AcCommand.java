@@ -36,7 +36,17 @@ public final class AcCommand implements TabExecutor {
             new CheckEntry("aimassist", "AimAssist", List.of("aim-assist")),
             new CheckEntry("macromovement", "RoboticMovement",
                     List.of("roboticmovement", "robotic-movement", "macro-movement")),
-            new CheckEntry("inputmacro", "InputMacro", List.of("input-macro"))
+            new CheckEntry("inputmacro", "InputMacro", List.of("input-macro")),
+            new CheckEntry("autocrystal", "AutoCrystal", List.of("crystalaura", "crystal-aura")),
+            new CheckEntry("anchoraura", "AnchorAura", List.of("autoanchor", "auto-anchor")),
+            new CheckEntry("autoconsume", "AutoConsume", List.of("autosoup", "autopot", "fastconsume")),
+            new CheckEntry("noslowdown", "NoSlowdown", List.of("no-slowdown")),
+            new CheckEntry("noweb", "NoWeb", List.of("no-web")),
+            new CheckEntry("airstrafe", "AirStrafe", List.of("strafe", "air-strafe")),
+            new CheckEntry("boatfly", "BoatFly", List.of("entityfly", "entity-fly")),
+            new CheckEntry("keepsprint", "KeepSprint", List.of("wtap-bot", "keep-sprint")),
+            new CheckEntry("fastbow", "FastBow", List.of("shield-bypass")),
+            new CheckEntry("ghosthand", "GhostHand", List.of("through-wall", "throughwall"))
     );
 
     private final AntiCheatPlugin plugin;
