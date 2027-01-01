@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayDeque;
@@ -135,6 +136,11 @@ public final class CriticalsCheck extends CheckBase {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        states.remove(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler
+    public void onTeleport(PlayerTeleportEvent event) {
         states.remove(event.getPlayer().getUniqueId());
     }
 
