@@ -19,7 +19,6 @@ public final class BlinkCheck extends CheckBase {
         long gap=packets.lastPositionGapTicks();
         double distance=e.getFrom().distance(e.getTo());
         State s=plugin.data(p).state("blink",State::new);
-        if(distance>0.12)s.lastActiveTick=plugin.serverTick();
         boolean wasActive=s.lastActiveTick>0&&plugin.serverTick()-s.lastActiveTick>=plugin.num(checkName,"minimum-idle-active-ticks",30);
         if(gap>plugin.num(checkName,"idle-ticks",30)&&distance>plugin.num(checkName,"jump-distance",4.0)&&wasActive){
             if(++s.buffer>=Math.max(2,(int)plugin.num(checkName,"buffer",3))){
@@ -27,6 +26,7 @@ public final class BlinkCheck extends CheckBase {
                 s.buffer=0;
             }
         }else s.buffer=Math.max(0,s.buffer-1);
+        if(distance>0.12)s.lastActiveTick=plugin.serverTick();
     }
 
     private boolean stableTps(){
