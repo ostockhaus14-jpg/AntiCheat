@@ -796,6 +796,7 @@ bedrock:
   # Remove entries individually after validation on your own Geyser setup.
   disabled-checks:
     - autototem
+    - stunslam
     - timer
     - badpackets
     - autoclicker

@@ -143,12 +143,7 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
                 .noneMatch(value -> value.equalsIgnoreCase(check));
     }
     public boolean flag(Player player, String check, double amount, String info) {
-        double adjusted = amount;
-        if (isBedrock(player)) {
-            adjusted *= Math.max(0.0, getConfig().getDouble("bedrock.violation-multiplier", 0.75));
-        }
-        if (!Double.isFinite(adjusted) || adjusted <= 0.0) return false;
-        return violations().flag(player, check, adjusted, info);
+        return violations().flag(player, check, amount, info);
     }
     public PlayerData data(Player p) { return data.computeIfAbsent(p.getUniqueId(), PlayerData::new); }
     public void remove(UUID id) { data.remove(id); }

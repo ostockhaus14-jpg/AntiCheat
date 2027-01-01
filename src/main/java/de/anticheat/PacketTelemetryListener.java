@@ -45,7 +45,9 @@ public final class PacketTelemetryListener extends PacketListenerAbstract {
         if (type == PacketType.Play.Client.HELD_ITEM_CHANGE) {
             WrapperPlayClientHeldItemChange packet = new WrapperPlayClientHeldItemChange(event);
             telemetry.recordSlotChange(tick, packet.getSlot());
-            if (packet.getSlot() < 0 || packet.getSlot() > 8) event.setCancelled(true);
+            if ((packet.getSlot() < 0 || packet.getSlot() > 8) && !plugin.isBedrock(player)) {
+                event.setCancelled(true);
+            }
             return;
         }
 
@@ -54,7 +56,7 @@ public final class PacketTelemetryListener extends PacketListenerAbstract {
             if (packet.getAction() == WrapperPlayClientInteractEntity.InteractAction.ATTACK) {
                 if (packet.getEntityId() == player.getEntityId()) {
                     telemetry.recordSelfAttack(packet.getEntityId());
-                    event.setCancelled(true);
+                    if (!plugin.isBedrock(player)) event.setCancelled(true);
                 } else {
                     telemetry.recordAttack(tick, packet.getEntityId());
                 }

@@ -49,7 +49,7 @@ public final class CombatListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onStunSlam(PrePlayerAttackEntityEvent e) {
         Player p = e.getPlayer();
-        if (!plugin.enabled("stunslam") || plugin.isBypassed(p)) return;
+        if (!plugin.checkEnabledFor("stunslam", p) || plugin.isBypassed(p)) return;
         if (p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) return;
         if (!(e.getAttacked() instanceof Player victim)) return;
 

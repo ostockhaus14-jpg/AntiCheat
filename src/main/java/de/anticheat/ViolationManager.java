@@ -132,6 +132,12 @@ public final class ViolationManager {
         if (plugin.isBypassed(p)) return false;
 
         FileConfiguration cfg = plugin.getConfig();
+        boolean bedrock = plugin.isBedrock(p);
+        if (bedrock) {
+            amount *= Math.max(0.0, cfg.getDouble("bedrock.violation-multiplier", 0.75));
+        }
+        if (!Double.isFinite(amount) || amount <= 0.0) return false;
+
         PlayerData d = plugin.data(p);
         double vl = d.vl.merge(check, amount, Double::sum);
         long now = System.currentTimeMillis();
@@ -156,7 +162,6 @@ public final class ViolationManager {
         double max = plugin.num(check, "max-vl", 20);
         boolean kickOnMaxVl = cfg.getBoolean("checks." + check + ".kick-on-max-vl",
                 cfg.getBoolean("punishment.enabled", true));
-        boolean bedrock = plugin.isBedrock(p);
         boolean bedrockPunishments = cfg.getBoolean("bedrock.punishments.enabled", false);
         if (kickOnMaxVl && (!bedrock || bedrockPunishments) && vl >= max) {
             d.vl.remove(check);
