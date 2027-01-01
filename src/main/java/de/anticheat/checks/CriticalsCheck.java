@@ -43,7 +43,8 @@ public final class CriticalsCheck extends CheckBase {
         if (!enabled(player) || player.getGameMode() == GameMode.CREATIVE
                 || player.isInsideVehicle() || player.isGliding() || player.isInWater()
                 || player.isInLava() || player.hasPotionEffect(PotionEffectType.LEVITATION)
-                || player.hasPotionEffect(PotionEffectType.JUMP_BOOST) || networkUnstable(player)) {
+                || player.hasPotionEffect(PotionEffectType.JUMP_BOOST) || networkUnstable(player)
+                || MovementCheckUtil.exempt(player, plugin)) {
             CritState state = states.get(player.getUniqueId());
             if (state != null) state.microHops.clear();
             return;
@@ -83,7 +84,8 @@ public final class CriticalsCheck extends CheckBase {
         Player player = event.getPlayer();
         if (!event.willAttack() || !enabled(player) || player.getGameMode() == GameMode.CREATIVE
                 || player.isInsideVehicle() || player.isGliding() || player.isInWater()
-                || player.isInLava() || networkUnstable(player)) {
+                || player.isInLava() || networkUnstable(player)
+                || MovementCheckUtil.exempt(player, plugin)) {
             return;
         }
 
