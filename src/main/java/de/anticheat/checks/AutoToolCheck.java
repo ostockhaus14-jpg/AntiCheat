@@ -31,7 +31,7 @@ public final class AutoToolCheck extends CheckBase {
         State s=plugin.data(p).state("autotool",State::new);
         long age=plugin.serverTick()-s.slotTick;
         if(age>=0&&age<=plugin.num(checkName,"slot-change-window-ticks",1)
-                &&s.slot!=p.getInventory().getHeldItemSlot()){
+                &&s.slot==p.getInventory().getHeldItemSlot()){
             s.evidence++;
             if(s.lastBlock!=null&&s.lastBlock!=type)s.variedBlocks++;
         }else s.evidence=Math.max(0,s.evidence-1);
