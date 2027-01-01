@@ -1,8 +1,9 @@
 name: ModTools
-version: 1.8.0
+version: 2.0.0
 main: dev.modtools.ModTools
 api-version: '1.21'
 description: Moderations-Befehle und AntiCheat (GlowAC)
+depend: [packetevents]
 softdepend: [voicechat, LuckPerms]
 commands:
   admin:
@@ -269,6 +270,86 @@ permissions:
       glowac.report.keepsprint: true
       glowac.report.fastbow: true
       glowac.report.ghosthand: true
+      glowac.report.aimsnap: true
+      glowac.report.killauraangle: true
+      glowac.report.killauramulti: true
+      glowac.report.backtrack: true
+      glowac.report.autoshield: true
+      glowac.report.elytrafly: true
+      glowac.report.step: true
+      glowac.report.fastladder: true
+      glowac.report.omnisprint: true
+      glowac.report.phase: true
+      glowac.report.blink: true
+      glowac.report.highjump: true
+      glowac.report.jesuslava: true
+      glowac.report.scaffoldangle: true
+      glowac.report.scaffoldrhythm: true
+      glowac.report.nuker: true
+      glowac.report.autoarmor: true
+      glowac.report.autotool: true
+      glowac.report.roboticmovement: true
+      glowac.report.badpackets: true
+  glowac.report.aimsnap:
+    description: AimSnap-Check-Meldungen erhalten
+    default: op
+  glowac.report.killauraangle:
+    description: KillAuraAngle-Check-Meldungen erhalten
+    default: op
+  glowac.report.killauramulti:
+    description: KillAuraMulti-Check-Meldungen erhalten
+    default: op
+  glowac.report.backtrack:
+    description: Backtrack-Check-Meldungen erhalten
+    default: op
+  glowac.report.autoshield:
+    description: AutoShield-Check-Meldungen erhalten
+    default: op
+  glowac.report.elytrafly:
+    description: ElytraFly-Check-Meldungen erhalten
+    default: op
+  glowac.report.step:
+    description: Step-Check-Meldungen erhalten
+    default: op
+  glowac.report.fastladder:
+    description: FastLadder-Check-Meldungen erhalten
+    default: op
+  glowac.report.omnisprint:
+    description: OmniSprint-Check-Meldungen erhalten
+    default: op
+  glowac.report.phase:
+    description: Phase-Check-Meldungen erhalten
+    default: op
+  glowac.report.blink:
+    description: Blink-Check-Meldungen erhalten
+    default: op
+  glowac.report.highjump:
+    description: HighJump-Check-Meldungen erhalten
+    default: op
+  glowac.report.jesuslava:
+    description: JesusLava-Check-Meldungen erhalten
+    default: op
+  glowac.report.scaffoldangle:
+    description: ScaffoldAngle-Check-Meldungen erhalten
+    default: op
+  glowac.report.scaffoldrhythm:
+    description: ScaffoldRhythm-Check-Meldungen erhalten
+    default: op
+  glowac.report.nuker:
+    description: Nuker-Check-Meldungen erhalten
+    default: op
+  glowac.report.autoarmor:
+    description: AutoArmor-Check-Meldungen erhalten
+    default: op
+  glowac.report.autotool:
+    description: AutoTool-Check-Meldungen erhalten
+    default: op
+  glowac.report.roboticmovement:
+    description: RoboticMovement packet-check Meldungen erhalten
+    default: op
+  glowac.report.badpackets:
+    description: BadPackets-Check-Meldungen erhalten
+    default: op
   glowac.bypass:
     description: Nimmt den Spieler von allen GlowAC-Pruefungen und Meldungen aus.
     default: false
