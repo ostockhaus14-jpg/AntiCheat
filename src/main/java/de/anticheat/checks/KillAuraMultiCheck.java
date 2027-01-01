@@ -1,6 +1,7 @@
 package de.anticheat.checks;
 
 import de.anticheat.AntiCheatPlugin;
+import de.anticheat.PacketTelemetry;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,12 +25,21 @@ public final class KillAuraMultiCheck extends CheckBase {
         s.targets.put(id,tick);
         boolean sameTick=s.targets.values().stream().filter(value->value==tick).count()>1;
         boolean rapidSwitch=s.targets.size()>=3 && s.lastTarget!=null && !s.lastTarget.equals(id);
-        if(sameTick||rapidSwitch)s.evidence++;else s.evidence=Math.max(0,s.evidence-1);
+        PacketTelemetry packets=plugin.data(p).packets();
+        int packetTargets=packets.distinctAttackTargets(tick,3);
+        boolean packetMultiTarget=packetTargets>=2;
+        if((sameTick||rapidSwitch||packetMultiTarget)&&s.lastEvidenceTick!=tick){
+            s.evidence++;
+            s.lastEvidenceTick=tick;
+        }else if(!sameTick&&!rapidSwitch&&!packetMultiTarget){
+            s.evidence=Math.max(0,s.evidence-1);
+        }
         s.lastTarget=id;
         if(s.evidence>=Math.max(2,(int)plugin.num(checkName,"buffer",3))){
-            flag(p,"multiple melee targets in 3-tick window; targets="+s.targets.size()+" sameTick="+sameTick);
+            flag(p,"multiple melee targets in 3-tick window; eventTargets="+s.targets.size()
+                    +" packetTargets="+packetTargets+" sameTick="+sameTick);
             s.evidence=0;
         }
     }
-    private static final class State { final Map<UUID,Long> targets=new LinkedHashMap<>(); UUID lastTarget; int evidence; }
+    private static final class State { final Map<UUID,Long> targets=new LinkedHashMap<>(); UUID lastTarget; long lastEvidenceTick=-1; int evidence; }
 }
