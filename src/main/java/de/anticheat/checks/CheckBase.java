@@ -27,7 +27,8 @@ public abstract class CheckBase implements Listener {
                 && !player.isDead()
                 && plugin.enabled(checkName)
                 && !plugin.isBypassed(player)
-                && player.getGameMode() != GameMode.SPECTATOR;
+                && player.getGameMode() != GameMode.SPECTATOR
+                && player.getGameMode() != GameMode.CREATIVE;
     }
 
     /**
