@@ -563,3 +563,210 @@ checks:
     kick-on-max-vl: false
     max-ping-ms: 250
     min-tps: 18.0
+
+
+  # ---- GlowAC 2.0.0 expansion: PacketEvents-backed and movement heuristics ----
+  aimsnap:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    snap-angle: 40.0
+    max-target-angle: 4.0
+    buffer: 4
+
+  killauraangle:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    max-angle-degrees: 85.0
+    buffer: 3
+
+  killauramulti:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    buffer: 3
+
+  backtrack:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 300
+    min-tps: 18.0
+    ping-spike-ms: 150
+    reach-distance: 4.2
+    buffer: 3
+
+  autoshield:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    transition-grace-ticks: 2
+    buffer: 4
+
+  elytrafly:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    buffer: 3
+
+  step:
+    enabled: true
+    max-vl: 10
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    minimum-step: 0.62
+    maximum-step: 2.5
+    buffer: 3
+
+  fastladder:
+    enabled: true
+    max-vl: 10
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    max-climb-per-tick: 0.118
+    buffer: 4
+
+  omnisprint:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    minimum-angle: 100.0
+    minimum-horizontal: 0.08
+    buffer: 10
+
+  phase:
+    enabled: true
+    max-vl: 12
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    buffer: 3
+
+  blink:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 250
+    min-tps: 19.0
+    idle-ticks: 30
+    minimum-idle-active-ticks: 30
+    jump-distance: 4.0
+    buffer: 3
+
+  highjump:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    max-vanilla-jump-height: 1.48
+    buffer: 3
+
+  jesuslava:
+    enabled: true
+    max-vl: 12
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    vertical-tolerance: 0.005
+    minimum-horizontal: 0.06
+    buffer: 12
+
+  scaffoldangle:
+    enabled: true
+    max-vl: 14
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    ray-distance: 5.5
+    buffer: 5
+
+  scaffoldrhythm:
+    enabled: true
+    max-vl: 14
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    minimum-speed: 0.18
+    minimum-blocks: 6
+    buffer: 6
+
+  nuker:
+    enabled: true
+    max-vl: 14
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 250
+    min-tps: 18.0
+    multi-break-buffer: 3
+    wall-buffer: 4
+
+  autoarmor:
+    enabled: true
+    max-vl: 14
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    combat-window-ticks: 8
+
+  autotool:
+    enabled: true
+    max-vl: 14
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 220
+    min-tps: 18.5
+    slot-change-window-ticks: 1
+    different-block-types: 3
+    buffer: 6
+
+  roboticmovement:
+    enabled: true
+    max-vl: 16
+    cancel-action: false
+    kick-on-max-vl: false
+    max-ping-ms: 250
+    min-tps: 18.5
+    grid-tolerance: 0.03
+    minimum-grid-ratio: 0.95
+    buffer: 3
+
+  badpackets:
+    enabled: true
+    max-vl: 6
+    cancel-action: true
+    kick-on-max-vl: false
+    max-ping-ms: 0
+    min-tps: 0.0
+    buffer: 1
