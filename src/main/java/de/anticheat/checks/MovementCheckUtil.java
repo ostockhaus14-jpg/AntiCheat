@@ -56,6 +56,18 @@ final class MovementCheckUtil {
                 .anyMatch(enchantment -> enchantment.getKey().getKey().equals("swift_sneak"));
     }
 
+    static boolean hasFrostWalker(Player player) {
+        var boots = player.getInventory().getBoots();
+        return boots != null && boots.getEnchantments().keySet().stream()
+                .anyMatch(enchantment -> enchantment.getKey().getKey().equals("frost_walker"));
+    }
+
+    static boolean hasDepthStrider(Player player) {
+        var boots = player.getInventory().getBoots();
+        return boots != null && boots.getEnchantments().keySet().stream()
+                .anyMatch(enchantment -> enchantment.getKey().getKey().equals("depth_strider"));
+    }
+
     static boolean nearSpecialImpulseItem(Player player) {
         Material held = player.getInventory().getItemInMainHand().getType();
         return held.name().equals("MACE") || held.name().equals("TRIDENT")
