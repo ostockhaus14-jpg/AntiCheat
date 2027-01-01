@@ -35,8 +35,10 @@ public final class AimSnapCheck extends CheckBase {
         State s=plugin.data(p).state("aimsnap", State::new);
         long age=plugin.serverTick()-s.lastSnapTick;
         if(age<0 || age>2 || s.lastSnapYaw<plugin.num(checkName,"snap-angle",40.0)) return;
-        double error=plugin.data(p).packets().hasRotation()
-                ? target.getLocation().toVector().subtract(p.getEyeLocation().toVector()).angle(p.getEyeLocation().getDirection())*180.0/Math.PI : 180.0;
+        var eye=p.getEyeLocation();
+        var targetVector=target.getBoundingBox().getCenter().subtract(eye.toVector());
+        double error=plugin.data(p).packets().hasRotation() && targetVector.lengthSquared()>1.0E-8
+                ? Math.toDegrees(eye.getDirection().angle(targetVector)) : 180.0;
         if(error<=plugin.num(checkName,"max-target-angle",4.0)) s.evidence++; else s.evidence=Math.max(0,s.evidence-1);
         if(s.evidence>=Math.max(3,(int)plugin.num(checkName,"buffer",4))) {
             flag(p,"repeated single-tick snap before melee hit; yaw="+s.lastSnapYaw+" error="+error);
