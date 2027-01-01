@@ -18,7 +18,8 @@ public final class HighJumpCheck extends CheckBase {
                 ||MovementCheckUtil.jumpBoost(p)||p.hasPotionEffect(PotionEffectType.LEVITATION))return;
         State s=plugin.data(p).state("highjump",State::new);
         double dy=e.getTo().getY()-e.getFrom().getY();
-        if(p.isOnGround()&&dy>0.0){
+        boolean groundedAtStart=e.getFrom().clone().subtract(0,0.06,0).getBlock().getType().isSolid();
+        if(!s.jumping&&groundedAtStart&&dy>0.15){
             s.takeoffY=e.getFrom().getY();s.peakY=e.getTo().getY();s.jumping=true;
             return;
         }
