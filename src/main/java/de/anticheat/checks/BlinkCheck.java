@@ -14,7 +14,8 @@ public final class BlinkCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void move(PlayerMoveEvent e){
         Player p=e.getPlayer();
-        if(e.getTo()==null||!enabled(p)||!stableTps()||networkUnstablePingOnly(p))return;
+        if(e.getTo()==null||!enabled(p)||!stableTps()||networkUnstablePingOnly(p)
+                ||MovementCheckUtil.exempt(p,plugin))return;
         PacketTelemetry packets=plugin.data(p).packets();
         long gap=packets.lastPositionGapTicks();
         double distance=e.getFrom().distance(e.getTo());
