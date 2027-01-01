@@ -46,7 +46,27 @@ public final class AcCommand implements TabExecutor {
             new CheckEntry("boatfly", "BoatFly", List.of("entityfly", "entity-fly")),
             new CheckEntry("keepsprint", "KeepSprint", List.of("wtap-bot", "keep-sprint")),
             new CheckEntry("fastbow", "FastBow", List.of("shield-bypass")),
-            new CheckEntry("ghosthand", "GhostHand", List.of("through-wall", "throughwall"))
+            new CheckEntry("ghosthand", "GhostHand", List.of("through-wall", "throughwall")),
+            new CheckEntry("aimsnap", "AimSnap", List.of("aim-snap")),
+            new CheckEntry("killauraangle", "KillAuraAngle", List.of("killaura-angle")),
+            new CheckEntry("killauramulti", "KillAuraMulti", List.of("multiaura", "switchaura")),
+            new CheckEntry("backtrack", "Backtrack", List.of()),
+            new CheckEntry("autoshield", "AutoShield", List.of("auto-shield")),
+            new CheckEntry("elytrafly", "ElytraFly", List.of("elytra-fly")),
+            new CheckEntry("step", "Step", List.of("highstep")),
+            new CheckEntry("fastladder", "FastLadder", List.of("fast-climb")),
+            new CheckEntry("omnisprint", "OmniSprint", List.of("omni-sprint")),
+            new CheckEntry("phase", "Phase", List.of("vclip")),
+            new CheckEntry("blink", "Blink", List.of()),
+            new CheckEntry("highjump", "HighJump", List.of("high-jump")),
+            new CheckEntry("jesuslava", "JesusLava", List.of("lavawalk")),
+            new CheckEntry("scaffoldangle", "ScaffoldAngle", List.of("scaffold-angle")),
+            new CheckEntry("scaffoldrhythm", "ScaffoldRhythm", List.of("sprintbridge")),
+            new CheckEntry("nuker", "Nuker", List.of()),
+            new CheckEntry("autoarmor", "AutoArmor", List.of("auto-armor")),
+            new CheckEntry("autotool", "AutoTool", List.of("auto-tool")),
+            new CheckEntry("roboticmovement", "RoboticMovement V2", List.of("robotic-movement-v2")),
+            new CheckEntry("badpackets", "BadPackets", List.of("bad-packets"))
     );
 
     private final AntiCheatPlugin plugin;
