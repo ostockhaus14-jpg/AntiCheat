@@ -140,7 +140,8 @@ public final class SpeedCheck extends CheckBase implements Runnable {
         }
 
         ItemStack boots = player.getInventory().getBoots();
-        return boots != null && boots.getEnchantmentLevel(Enchantment.SOUL_SPEED) > 0;
+        boolean soulSpeed = boots != null && boots.getEnchantmentLevel(Enchantment.SOUL_SPEED) > 0;
+        return soulSpeed || (player.isSneaking() && MovementCheckUtil.hasSwiftSneak(player));
     }
 
     private void reset(Player player) {
