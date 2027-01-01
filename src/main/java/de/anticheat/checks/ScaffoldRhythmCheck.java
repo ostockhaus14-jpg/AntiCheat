@@ -13,7 +13,7 @@ public final class ScaffoldRhythmCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void place(BlockPlaceEvent e){
         Player p=e.getPlayer();
-        if(!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p)
+        if(!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p,plugin)
                 ||!p.isSprinting()||p.isSneaking()
                 ||e.getBlockPlaced().getY()>=p.getLocation().getBlockY()
                 ||p.getVelocity().clone().setY(0).length()<plugin.num(checkName,"minimum-speed",0.18))return;
