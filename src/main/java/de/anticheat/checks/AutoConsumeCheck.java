@@ -1,6 +1,7 @@
 package de.anticheat.checks;
 
 import de.anticheat.AntiCheatPlugin;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -29,7 +30,7 @@ public final class AutoConsumeCheck extends CheckBase {
         State s=state(p); if(s.startTick<0)return;
         if(s.item==Material.DRIED_KELP){s.startTick=-1;s.fastStreak=0;return;}
         long elapsed=plugin.serverTick()-s.startTick;
-        int vanilla=s.item==Material.DRIED_KELP?16:32;
+        int vanilla=32;
         double tps=Math.max(10.0,Math.min(20.0,Bukkit.getTPS()[0]));
         int minimum=(int)Math.floor(vanilla*(plugin.num(checkName,"minimum-vanilla-ratio",0.70))*20.0/tps);
         if(elapsed>0 && elapsed<minimum){
@@ -39,7 +40,7 @@ public final class AutoConsumeCheck extends CheckBase {
                 s.fastStreak=0;
             }
         } else s.fastStreak=Math.max(0,s.fastStreak-1);
-        s.startTick=0;
+        s.startTick=-1;
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void potion(ProjectileLaunchEvent e){
