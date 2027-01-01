@@ -14,7 +14,8 @@ public final class RoboticMovementCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void move(PlayerMoveEvent e){
         Player p=e.getPlayer();
-        if(e.getTo()==null||!enabled(p)||networkUnstable(p))return;
+        if(e.getTo()==null||!enabled(p)||networkUnstable(p)
+                ||MovementCheckUtil.exempt(p,plugin))return;
         long tick=plugin.serverTick();
         State s=plugin.data(p).state("robotic_movement_v2",State::new);
         if(s.lastTick==tick)return;s.lastTick=tick;
