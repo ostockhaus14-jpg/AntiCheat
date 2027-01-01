@@ -110,6 +110,43 @@ jobs:
       - name: Build plugin with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
 
+      - name: Verify GlowAC 2.0.0 output
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="target/ModTools-2.0.0.jar"
+          test -s "$JAR"
+          CONTENTS="$(mktemp)"
+          jar tf "$JAR" > "$CONTENTS"
+          for class in \
+            de/anticheat/PacketTelemetry.class \
+            de/anticheat/PacketTelemetryListener.class \
+            de/anticheat/checks/AimSnapCheck.class \
+            de/anticheat/checks/KillAuraAngleCheck.class \
+            de/anticheat/checks/KillAuraMultiCheck.class \
+            de/anticheat/checks/BacktrackCheck.class \
+            de/anticheat/checks/AutoShieldCheck.class \
+            de/anticheat/checks/ElytraFlyCheck.class \
+            de/anticheat/checks/StepCheck.class \
+            de/anticheat/checks/FastLadderCheck.class \
+            de/anticheat/checks/OmniSprintCheck.class \
+            de/anticheat/checks/PhaseCheck.class \
+            de/anticheat/checks/BlinkCheck.class \
+            de/anticheat/checks/HighJumpCheck.class \
+            de/anticheat/checks/JesusLavaCheck.class \
+            de/anticheat/checks/ScaffoldAngleCheck.class \
+            de/anticheat/checks/ScaffoldRhythmCheck.class \
+            de/anticheat/checks/NukerCheck.class \
+            de/anticheat/checks/AutoArmorCheck.class \
+            de/anticheat/checks/AutoToolCheck.class \
+            de/anticheat/checks/RoboticMovementCheck.class \
+            de/anticheat/checks/BadPacketsCheck.class; do
+            grep -Fxq "$class" "$CONTENTS" || { echo "::error::Missing class: $class"; exit 1; }
+          done
+          unzip -p "$JAR" plugin.yml | grep -Fxq "version: 2.0.0"
+          unzip -p "$JAR" plugin.yml | grep -Fxq "depend: [packetevents]"
+          echo "GlowAC 2.0.0 metadata and all expansion check classes are present."
+
       - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
