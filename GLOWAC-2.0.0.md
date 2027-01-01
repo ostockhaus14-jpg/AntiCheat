@@ -6,7 +6,7 @@ GlowAC 2.0.0 uses the PacketEvents API for inbound packet telemetry. PacketEvent
 
 Install exactly one compatible PacketEvents Bukkit/Spigot build on the server. GlowAC 2.0.0 is built against PacketEvents 2.15.1 and Paper 1.21.x. The server plugin descriptor declares `packetevents` as a hard dependency, so Paper will load PacketEvents before ModTools/GlowAC.
 
-After installing PacketEvents, install `ModTools-2.0.0.jar` as usual and restart the server. Do not copy PacketEvents classes into the GlowAC JAR or install duplicate PacketEvents instances.
+After installing PacketEvents, install `ModTools-2.0.0.jar` as usual and restart the server. GlowAC deliberately fails fast during startup if the required plugin is missing. Do not copy PacketEvents classes into the GlowAC JAR or install duplicate PacketEvents instances.
 
 ## Packet telemetry
 
