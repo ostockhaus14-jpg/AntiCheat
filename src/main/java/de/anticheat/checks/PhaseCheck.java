@@ -18,7 +18,10 @@ public final class PhaseCheck extends CheckBase {
         Player p=e.getPlayer();Location to=e.getTo();
         if(to==null||!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p,plugin)
                 ||plugin.serverTick()<=plugin.data(p).lastTeleportTick+3)return;
-        BoundingBox box=p.getBoundingBox();
+        BoundingBox box=p.getBoundingBox().shift(
+                to.getX()-e.getFrom().getX(),
+                to.getY()-e.getFrom().getY(),
+                to.getZ()-e.getFrom().getZ());
         if(!overlapsFullCube(p,box))return;
         State s=plugin.data(p).state("phase",State::new);
         if(++s.buffer>=Math.max(2,(int)plugin.num(checkName,"buffer",3))){
