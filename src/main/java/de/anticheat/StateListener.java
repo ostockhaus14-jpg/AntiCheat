@@ -56,6 +56,11 @@ public final class StateListener implements Listener {
                 &&p.getInventory().getItemInMainHand().getType()==Material.MACE) {
             plugin.data(p).impulseExemptUntilTick=Math.max(plugin.data(p).impulseExemptUntilTick,
                     plugin.serverTick()+8);
+            if(e.getEntity() instanceof Player victim) {
+                PlayerData targetData=plugin.data(victim);
+                targetData.impulseExemptUntilTick=Math.max(targetData.impulseExemptUntilTick,
+                        plugin.serverTick()+8);
+            }
         }
     }
 }
