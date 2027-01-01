@@ -28,6 +28,7 @@ public final class AutoConsumeCheck extends CheckBase {
     public void consume(PlayerItemConsumeEvent e){
         Player p=e.getPlayer(); if(!enabled(p)||networkUnstable(p))return;
         State s=state(p); if(s.startTick==0)return;
+        if(s.item==Material.DRIED_KELP){s.startTick=0;s.fastStreak=0;return;}
         int elapsed=Bukkit.getCurrentTick()-s.startTick;
         int vanilla=s.item==Material.DRIED_KELP?16:32;
         double tps=Math.max(10.0,Math.min(20.0,Bukkit.getTPS()[0]));
