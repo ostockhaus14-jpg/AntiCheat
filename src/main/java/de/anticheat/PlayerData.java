@@ -6,12 +6,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public final class PlayerData {
-
     public final UUID uuid;
     public final Map<String, Double> vl = new ConcurrentHashMap<>();
     public final Map<String, Long> lastAlert = new ConcurrentHashMap<>();
-    /** Small per-check state objects; all are cleared on teleport and quit. */
     private final Map<String, Object> checkStates = new ConcurrentHashMap<>();
+    private final PacketTelemetry packets = new PacketTelemetry();
 
     public boolean alerts = true;
     public long lastInvClick;
@@ -23,8 +22,12 @@ public final class PlayerData {
     public double hoverY;
     public int hoverTicks;
     public long flyExemptUntil;
+    public volatile long impulseExemptUntilTick = -1;
+    public volatile long lastTeleportTick = -1;
 
     public PlayerData(UUID uuid) { this.uuid = uuid; }
+
+    public PacketTelemetry packets() { return packets; }
 
     @SuppressWarnings("unchecked")
     public <T> T state(String key, Supplier<T> factory) {
@@ -33,4 +36,9 @@ public final class PlayerData {
 
     public void clearState(String key) { checkStates.remove(key); }
     public void clearCheckStates() { checkStates.clear(); }
+    public void clearAllTransient() {
+        clearCheckStates();
+        packets.reset();
+        impulseExemptUntilTick = -1;
+    }
 }
