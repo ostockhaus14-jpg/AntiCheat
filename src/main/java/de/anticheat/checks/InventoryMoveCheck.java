@@ -1,6 +1,8 @@
 package de.anticheat.checks;
 
 import de.anticheat.AntiCheatPlugin;
+import de.anticheat.PacketTelemetry;
+import de.anticheat.PlayerData;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -18,16 +20,15 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Detects positional or view movement while a non-player inventory is open.
- * A two-tick grace period allows the small momentum slide that can occur
- * immediately after opening a container.
+ * Detects sustained sprint/jump input and movement/view changes while a GUI is open.
+ * Player inventory (CRAFTING) is deliberately included; Creative inventory is exempt.
  */
-public final class InventoryMoveCheck extends CheckBase {
-
+public final class InventoryMoveCheck extends CheckBase implements Runnable {
     private final Map<UUID, InventoryState> states = new ConcurrentHashMap<>();
 
     public InventoryMoveCheck(AntiCheatPlugin plugin) {
         super(plugin, "inventorymove");
+        Bukkit.getScheduler().runTaskTimer(plugin, this, 1L, 1L);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -35,24 +36,21 @@ public final class InventoryMoveCheck extends CheckBase {
         if (!(event.getPlayer() instanceof Player player)) return;
 
         InventoryType type = event.getInventory().getType();
-        if (type == InventoryType.CRAFTING || type == InventoryType.CREATIVE) {
-            return;
-        }
+        if (type == InventoryType.CREATIVE) return;
 
         InventoryState state = states.computeIfAbsent(player.getUniqueId(), ignored -> new InventoryState());
         state.open = true;
         state.enforcing = false;
         state.inventoryType = type;
-        state.suspiciousMoves = 0;
+        state.suspiciousTicks = 0;
+        state.lastEvidenceTick = Long.MIN_VALUE;
         long generation = ++state.generation;
 
-        long graceTicks = Math.max(1L, (long) plugin.num(checkName, "grace-ticks", 2.0));
+        long graceTicks = Math.max(1L, (long) plugin.num(checkName, "grace-ticks", 3.0));
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             InventoryState current = states.get(player.getUniqueId());
             if (current != state || !player.isOnline() || !current.open
-                    || current.generation != generation) {
-                return;
-            }
+                    || current.generation != generation) return;
 
             if (player.getOpenInventory().getTopInventory().getType() == current.inventoryType) {
                 current.enforcing = true;
@@ -67,7 +65,7 @@ public final class InventoryMoveCheck extends CheckBase {
         if (state != null) {
             state.open = false;
             state.enforcing = false;
-            state.suspiciousMoves = 0;
+            state.suspiciousTicks = 0;
             state.generation++;
         }
     }
@@ -77,16 +75,8 @@ public final class InventoryMoveCheck extends CheckBase {
         Player player = event.getPlayer();
         InventoryState state = states.get(player.getUniqueId());
         if (state == null || !state.open || !state.enforcing) return;
-
-        if (!enabled(player) || networkUnstable(player)) {
-            state.suspiciousMoves = 0;
-            return;
-        }
-
-        if (player.getOpenInventory().getTopInventory().getType() != state.inventoryType) {
-            state.open = false;
-            state.enforcing = false;
-            state.suspiciousMoves = 0;
+        if (!isValidInventoryState(player, state) || !enabled(player) || networkUnstable(player)) {
+            state.suspiciousTicks = 0;
             return;
         }
 
@@ -105,23 +95,86 @@ public final class InventoryMoveCheck extends CheckBase {
         boolean looked = yaw > plugin.num(checkName, "yaw-delta", 1.0)
                 || pitch > plugin.num(checkName, "pitch-delta", 1.0);
 
-        if (!moved && !looked) {
-            state.suspiciousMoves = Math.max(0, state.suspiciousMoves - 1);
-            return;
+        PlayerData data = plugin.data(player);
+        PacketTelemetry packets = data.packets();
+        boolean inputFresh = packets.lastInputTick() != Long.MIN_VALUE
+                && plugin.serverTick() - packets.lastInputTick() <= 2;
+        boolean sprintInput = player.isSprinting() || (inputFresh && packets.isSprint());
+        boolean jumpInput = inputFresh && packets.isJump();
+
+        if (moved || looked || sprintInput || jumpInput) {
+            boolean cancel = recordSuspicion(player, state,
+                    "moved=" + moved + " look=" + looked
+                            + " sprint-input=" + sprintInput + " jump-input=" + jumpInput);
+            if (cancel) event.setCancelled(true);
+        } else {
+            decay(state);
         }
+    }
 
-        state.suspiciousMoves++;
+    /** Captures sprint/jump input even when collision prevents a positional move event. */
+    @Override
+    public void run() {
+        long tick = plugin.serverTick();
+        for (Map.Entry<UUID, InventoryState> entry : states.entrySet()) {
+            InventoryState state = entry.getValue();
+            if (!state.open || !state.enforcing || state.lastEvidenceTick == tick) continue;
+
+            Player player = Bukkit.getPlayer(entry.getKey());
+            if (player == null || !player.isOnline()) {
+                states.remove(entry.getKey(), state);
+                continue;
+            }
+            if (!isValidInventoryState(player, state)) {
+                state.open = false;
+                state.enforcing = false;
+                state.suspiciousTicks = 0;
+                continue;
+            }
+            if (!enabled(player) || networkUnstable(player)) {
+                state.suspiciousTicks = 0;
+                continue;
+            }
+
+            PacketTelemetry packets = plugin.data(player).packets();
+            boolean fresh = packets.lastInputTick() != Long.MIN_VALUE
+                    && tick - packets.lastInputTick() <= 2;
+            boolean sprintInput = player.isSprinting() || (fresh && packets.isSprint());
+            boolean jumpInput = fresh && packets.isJump();
+            if (sprintInput || jumpInput) {
+                recordSuspicion(player, state,
+                        "sprint-input=" + sprintInput + " jump-input=" + jumpInput);
+            } else {
+                decay(state);
+            }
+        }
+    }
+
+    private boolean isValidInventoryState(Player player, InventoryState state) {
+        return player.getOpenInventory().getTopInventory().getType() == state.inventoryType;
+    }
+
+    private boolean recordSuspicion(Player player, InventoryState state, String evidence) {
+        long tick = plugin.serverTick();
+        if (state.lastEvidenceTick == tick) return false;
+        state.lastEvidenceTick = tick;
+        state.suspiciousTicks++;
+
         int required = Math.max(2, (int) plugin.num(checkName, "buffer", 3));
-        if (state.suspiciousMoves < required) return;
+        if (state.suspiciousTicks < required) return false;
 
-        boolean flagged = flag(player, "movement or view rotation while inventory open"
-                + " moves=" + state.suspiciousMoves + " look=" + looked);
-        event.setCancelled(true);
-
-        if (flagged && plugin.getConfig().getBoolean("checks.inventorymove.close-inventory-on-violation", true)) {
+        boolean cancel = flag(player, "player GUI movement: " + evidence
+                + " consecutive-suspicious-ticks=" + state.suspiciousTicks);
+        if (plugin.getConfig().getBoolean(
+                "checks.inventorymove.close-inventory-on-violation", true)) {
             player.closeInventory();
         }
-        state.suspiciousMoves = 0;
+        state.suspiciousTicks = 0;
+        return cancel;
+    }
+
+    private static void decay(InventoryState state) {
+        state.suspiciousTicks = Math.max(0, state.suspiciousTicks - 1);
     }
 
     @EventHandler
@@ -139,6 +192,7 @@ public final class InventoryMoveCheck extends CheckBase {
         private boolean enforcing;
         private InventoryType inventoryType;
         private long generation;
-        private int suspiciousMoves;
+        private long lastEvidenceTick = Long.MIN_VALUE;
+        private int suspiciousTicks;
     }
 }
