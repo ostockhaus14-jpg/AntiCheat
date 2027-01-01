@@ -17,9 +17,10 @@ public final class BoatFlyCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void move(VehicleMoveEvent e){
         Entity vehicle=e.getVehicle();Player p=vehicle.getPassengers().stream().filter(x->x instanceof Player).map(x->(Player)x).findFirst().orElse(null);
-        if(p==null||!enabled(p)||networkUnstable(p)||!isSupported(vehicle)||p.isFlying())return;
+        if(p==null||!enabled(p)||networkUnstable(p)||!isSupported(vehicle)||p.isFlying()
+                ||plugin.serverTick()<=plugin.data(p).impulseExemptUntilTick)return;
         Location a=e.getFrom(),b=e.getTo();if(!a.getWorld().equals(b.getWorld()))return;
-        State s=plugin.data(p).state("boatfly",State::new);int tick=org.bukkit.Bukkit.getCurrentTick();
+        State s=plugin.data(p).state("boatfly",State::new);long tick=plugin.serverTick();
         double dy=b.getY()-a.getY();boolean liquid=p.isInWater()||p.isInLava()||nearBubble(b)||nearSlime(b)||nearPiston(b);
         if(liquid||dy<=0.015){s.ticks=0;s.lastY=b.getY();return;}
         if(s.lastTick!=tick){s.ticks++;s.lastTick=tick;}
