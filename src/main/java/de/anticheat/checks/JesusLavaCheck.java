@@ -16,7 +16,7 @@ public final class JesusLavaCheck extends CheckBase {
         Player p=e.getPlayer();
         if(!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p,plugin)
                 ||p.hasPotionEffect(PotionEffectType.DOLPHINS_GRACE)
-                ||MovementCheckUtil.hasSoulSpeed(p)||MovementCheckUtil.hasSwiftSneak(p))return;
+                ||MovementCheckUtil.hasFrostWalker(p)||MovementCheckUtil.hasDepthStrider(p))return;
         Material below=e.getTo().clone().subtract(0,0.1,0).getBlock().getType();
         Material feet=e.getTo().getBlock().getType();
         boolean fluid=below==Material.WATER||below==Material.LAVA||feet==Material.WATER||feet==Material.LAVA;
