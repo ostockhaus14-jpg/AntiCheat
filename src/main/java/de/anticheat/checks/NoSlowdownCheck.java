@@ -17,7 +17,9 @@ public final class NoSlowdownCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void move(PlayerMoveEvent e){
         Player p=e.getPlayer(); Location a=e.getFrom(),b=e.getTo();
-        if(b==null||!enabled(p)||networkUnstable(p)||p.isInsideVehicle()||p.isFlying()||p.isGliding()||p.isInWater()||p.isInLava()) {reset(p);return;}
+        if(b==null||!enabled(p)||networkUnstable(p)||p.isInsideVehicle()||p.isFlying()||p.isGliding()
+                ||p.isInWater()||p.isInLava()||MovementCheckUtil.hasSoulSpeed(p)
+                ||MovementCheckUtil.hasSwiftSneak(p)) {reset(p);return;}
         Material held=p.getInventory().getItemInMainHand().getType(),off=p.getInventory().getItemInOffHand().getType();
         boolean using=p.isBlocking()||p.isHandRaised();
         if(!using||(!isUseItem(held)&&!isUseItem(off))){reset(p);return;}
