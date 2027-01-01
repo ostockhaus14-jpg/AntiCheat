@@ -14,6 +14,7 @@ final class MovementCheckUtil {
         return player.getGameMode() == GameMode.CREATIVE
                 || player.getGameMode() == GameMode.SPECTATOR
                 || player.getAllowFlight() || player.isFlying()
+                || player.isGliding() || player.isRiptiding()
                 || player.isInsideVehicle()
                 || plugin.serverTick() <= plugin.data(player).impulseExemptUntilTick;
     }
