@@ -23,7 +23,7 @@ public final class NoSlowdownCheck extends CheckBase {
         Material held=p.getInventory().getItemInMainHand().getType(),off=p.getInventory().getItemInOffHand().getType();
         boolean using=p.isBlocking()||p.isHandRaised();
         if(!using||(!isUseItem(held)&&!isUseItem(off))){reset(p);return;}
-        State s=state(p); long tick=org.bukkit.Bukkit.getCurrentTick(); if(s.tick==tick)return;s.tick=tick;
+        State s=state(p); long tick=plugin.serverTick(); if(s.tick==tick)return;s.tick=tick;
         double dx=b.getX()-a.getX(),dz=b.getZ()-a.getZ(),speed=Math.hypot(dx,dz);
         if(speed>plugin.num(checkName,"max-using-speed-per-move",0.19)){s.buffer++;}else s.buffer=Math.max(0,s.buffer-1);
         if(s.buffer>=Math.max(3,(int)plugin.num(checkName,"buffer",5))){
