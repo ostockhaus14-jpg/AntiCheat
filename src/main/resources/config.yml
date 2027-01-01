@@ -385,7 +385,7 @@ checks:
     kick-on-max-vl: true
     max-ping-ms: 250
     min-tps: 18.0
-    grace-ticks: 2
+    grace-ticks: 3
     position-delta-squared: 0.0025
     yaw-delta: 1.0
     pitch-delta: 1.0
