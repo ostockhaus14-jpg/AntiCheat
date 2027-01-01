@@ -114,6 +114,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ModTools-2.0.0
-          path: target/ModTools-1.8.0.jar
+          path: target/ModTools-2.0.0.jar
           if-no-files-found: error
           retention-days: 14
