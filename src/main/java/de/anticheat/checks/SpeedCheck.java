@@ -117,6 +117,9 @@ public final class SpeedCheck extends CheckBase implements Runnable {
         if (under.name().contains("SLAB") || under.name().contains("STAIRS")) {
             allowed += plugin.num(checkName, "step-buffer", 0.08);
         }
+        if (plugin.isBedrock(player)) {
+            allowed *= plugin.getConfig().getDouble("bedrock.movement-speed-multiplier", 1.18);
+        }
         if (player.hasPotionEffect(PotionEffectType.SPEED)) {
             // The attribute normally reflects potion modifiers; this small extra
             // margin is retained for effect update ordering within a server tick.

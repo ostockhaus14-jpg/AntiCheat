@@ -770,3 +770,59 @@ checks:
     max-ping-ms: 0
     min-tps: 0.0
     buffer: 1
+
+# ---- Geyser / Bedrock compatibility profile ----
+# Bedrock clients are translated by Geyser into Java protocol traffic. Some
+# packet cadence, aim, inventory and placement heuristics therefore differ.
+# Detection uses Floodgate first and Geyser API as fallback.
+bedrock:
+  enabled: true
+  detection-log: true
+  # Bedrock-specific evidence is weighted more conservatively.
+  violation-multiplier: 0.75
+  max-ping-multiplier: 1.50
+  movement-speed-multiplier: 1.18
+  fly-hover-ticks-multiplier: 1.25
+  reach-extra-tolerance: 0.35
+  scaffold-interval-multiplier: 0.65
+  scaffold-extra-buffer: 2
+  # Start in alert-only mode for Bedrock: no automatic event cancellation
+  # or kicks until the server has been tested with real Bedrock clients.
+  cancel-actions: false
+  punishments:
+    enabled: false
+  # These checks depend on Java-specific timing, rotation, inventory or packet
+  # behavior and are disabled for Bedrock by default to avoid Geyser false positives.
+  # Remove entries individually after validation on your own Geyser setup.
+  disabled-checks:
+    - autototem
+    - timer
+    - badpackets
+    - autoclicker
+    - inventorymove
+    - aimassist
+    - macromovement
+    - inputmacro
+    - aimsnap
+    - killauraangle
+    - killauramulti
+    - backtrack
+    - autoshield
+    - fastbow
+    - autoarmor
+    - autotool
+    - roboticmovement
+    - scaffoldangle
+    - scaffoldrhythm
+    - keepsprint
+    - omnisprint
+    - blink
+    - ghosthand
+    - velocity
+    - step
+    - fastladder
+    - highjump
+    - elytrafly
+    - fastplace
+    - criticals
+    - nuker

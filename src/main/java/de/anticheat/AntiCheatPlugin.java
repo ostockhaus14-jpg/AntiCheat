@@ -18,6 +18,7 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
     private final Map<UUID, PlayerData> data = new ConcurrentHashMap<>();
     private ViolationManager violations;
     private PacketTelemetryListener packetTelemetryListener;
+    private BedrockSupport bedrockSupport;
     private volatile long serverTick;
     private long lastTick;
     private long lastStall;
@@ -35,6 +36,8 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
         PacketEvents.getAPI().getEventManager().registerListener(packetTelemetryListener);
 
         PluginManager pm = getServer().getPluginManager();
+        bedrockSupport = new BedrockSupport(this);
+        pm.registerEvents(bedrockSupport, this);
         pm.registerEvents(new StateListener(this), this);
         pm.registerEvents(new CombatListener(this), this);
         pm.registerEvents(new AutoTotemListener(this), this);
@@ -115,7 +118,8 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
             if (lastTick != 0 && n - lastTick > 100) lastStall = n;
             lastTick = n;
         }, 1L, 1L);
-        getLogger().info("AntiCheat aktiviert (GlowAC 2.0.0; PacketEvents packet telemetry active).");
+        getLogger().info("AntiCheat aktiviert (GlowAC 2.1.0; PacketEvents packet telemetry active).");
+        getLogger().info("Bedrock detection: " + (bedrockSupport == null ? "unavailable" : bedrockSupport.status()));
     }
 
     protected void disableAntiCheat() {
@@ -124,10 +128,28 @@ public abstract class AntiCheatPlugin extends JavaPlugin {
             packetTelemetryListener = null;
         }
         if (violations != null) violations.stop();
+        if (bedrockSupport != null) bedrockSupport.clear();
     }
 
     public String nameOf(Player p) { return p.getName(); }
     public boolean isBypassed(Player p) { return p.hasPermission("glowac.bypass") || p.hasPermission("glowac.imune"); }
+    public boolean isBedrock(Player player) {
+        return bedrockSupport != null && bedrockSupport.isBedrock(player);
+    }
+    public boolean checkEnabledFor(String check, Player player) {
+        if (player == null || !enabled(check)) return false;
+        if (!isBedrock(player)) return true;
+        return getConfig().getStringList("bedrock.disabled-checks").stream()
+                .noneMatch(value -> value.equalsIgnoreCase(check));
+    }
+    public boolean flag(Player player, String check, double amount, String info) {
+        double adjusted = amount;
+        if (isBedrock(player)) {
+            adjusted *= Math.max(0.0, getConfig().getDouble("bedrock.violation-multiplier", 0.75));
+        }
+        if (!Double.isFinite(adjusted) || adjusted <= 0.0) return false;
+        return violations().flag(player, check, adjusted, info);
+    }
     public PlayerData data(Player p) { return data.computeIfAbsent(p.getUniqueId(), PlayerData::new); }
     public void remove(UUID id) { data.remove(id); }
     public Collection<PlayerData> all() { return data.values(); }

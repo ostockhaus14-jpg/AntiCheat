@@ -25,7 +25,7 @@ public abstract class CheckBase implements Listener {
         return player != null
                 && player.isOnline()
                 && !player.isDead()
-                && plugin.enabled(checkName)
+                && plugin.checkEnabledFor(checkName, player)
                 && !plugin.isBypassed(player)
                 && player.getGameMode() != GameMode.SPECTATOR
                 && player.getGameMode() != GameMode.CREATIVE;
@@ -48,15 +48,18 @@ public abstract class CheckBase implements Listener {
         }
 
         int maxPing = (int) plugin.num(checkName, "max-ping-ms", 250);
+        if (plugin.isBedrock(player)) {
+            maxPing = (int) Math.ceil(maxPing * plugin.getConfig().getDouble("bedrock.max-ping-multiplier", 1.5));
+        }
         return maxPing > 0 && player.getPing() >= maxPing;
     }
 
     protected boolean flag(Player player, String detail) {
-        return plugin.violations().flag(player, checkName, 1.0, detail);
+        return plugin.flag(player, checkName, 1.0, detail);
     }
 
     protected boolean flag(Player player, double amount, String detail) {
-        return plugin.violations().flag(player, checkName, amount, detail);
+        return plugin.flag(player, checkName, amount, detail);
     }
 
     protected static double clamp(double value, double min, double max) {

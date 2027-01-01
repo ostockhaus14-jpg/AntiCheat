@@ -43,6 +43,9 @@ public final class ReachCheck extends CheckBase {
 
         double hitboxExpansion = Math.max(0.0, plugin.num(checkName, "hitbox-expansion", 0.10));
         double tolerance = Math.max(0.0, plugin.num(checkName, "distance-buffer", 0.20));
+        if (plugin.isBedrock(attacker)) {
+            tolerance += Math.max(0.0, plugin.getConfig().getDouble("bedrock.reach-extra-tolerance", 0.35));
+        }
         double actualDistance = distanceToExpandedHitbox(attacker, target.getBoundingBox(), hitboxExpansion);
 
         if (actualDistance <= configuredRange + tolerance) {

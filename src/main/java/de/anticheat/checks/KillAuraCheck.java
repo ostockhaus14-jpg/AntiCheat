@@ -48,7 +48,7 @@ public final class KillAuraCheck extends CheckBase {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onRotation(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (!enabled(player)) return;
+        if (!enabled(player) || plugin.isBedrock(player)) return;
 
         Location from = event.getFrom();
         Location to = event.getTo();
@@ -78,10 +78,15 @@ public final class KillAuraCheck extends CheckBase {
         CombatState state = states.computeIfAbsent(player.getUniqueId(), ignored -> new CombatState());
         long now = System.nanoTime();
 
-        checkMultiAura(player, target, state, now, event);
+        // Geyser's translated Bedrock attack/rotation stream can differ from
+        // Java animation timing. Keep the server-side occlusion check, but skip
+        // Java-specific multi-target, snap and no-swing heuristics for Bedrock.
         checkWallHit(player, target, state, now, event);
-        checkSnap(player, state, now);
-        scheduleNoSwingSample(player, state);
+        if (!plugin.isBedrock(player)) {
+            checkMultiAura(player, target, state, now, event);
+            checkSnap(player, state, now);
+            scheduleNoSwingSample(player, state);
+        }
     }
 
     private void checkMultiAura(Player player, Entity target, CombatState state,

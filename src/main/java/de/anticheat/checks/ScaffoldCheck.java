@@ -47,8 +47,13 @@ public final class ScaffoldCheck extends CheckBase {
         long interval = state.lastPlaceNanos == 0L ? Long.MAX_VALUE : now - state.lastPlaceNanos;
         state.lastPlaceNanos = now;
 
-        boolean rayMismatch = !rayHitsAgainstBlock(player, event.getBlockAgainst());
-        long minInterval = (long) plugin.num(checkName, "minimum-place-interval-ms", 28.0) * 1_000_000L;
+        boolean bedrock = plugin.isBedrock(player);
+        // Bedrock touch/controller aiming is translated by Geyser and does not
+        // always produce a Java-equivalent ray trace. Keep only the timing signal.
+        boolean rayMismatch = !bedrock && !rayHitsAgainstBlock(player, event.getBlockAgainst());
+        double intervalMs = plugin.num(checkName, "minimum-place-interval-ms", 28.0);
+        if (bedrock) intervalMs *= plugin.getConfig().getDouble("bedrock.scaffold-interval-multiplier", 0.65);
+        long minInterval = (long) (intervalMs * 1_000_000L);
 
         if (player.isSprinting() && interval < minInterval) {
             state.rapidSequence++;
@@ -66,6 +71,7 @@ public final class ScaffoldCheck extends CheckBase {
         }
 
         int required = Math.max(2, (int) plugin.num(checkName, "buffer", 3));
+        if (bedrock) required += Math.max(0, (int) plugin.getConfig().getDouble("bedrock.scaffold-extra-buffer", 2));
         if (state.suspicionBuffer >= required) {
             boolean setback = flag(player, "repeated under-foot placement: ray-mismatch="
                     + rayMismatch + " rapid-sprint=" + rapidSprintBridge);

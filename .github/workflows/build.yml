@@ -110,16 +110,17 @@ jobs:
       - name: Build plugin with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
 
-      - name: Verify GlowAC 2.0.0 output
+      - name: Verify GlowAC 2.1.0 output
         shell: bash
         run: |
           set -euo pipefail
-          JAR="target/ModTools-2.0.0.jar"
+          JAR="target/ModTools-2.1.0.jar"
           test -s "$JAR"
           CONTENTS="$(mktemp)"
           jar tf "$JAR" > "$CONTENTS"
           for class in \
             de/anticheat/PacketTelemetry.class \
+            de/anticheat/BedrockSupport.class \
             de/anticheat/PacketTelemetryListener.class \
             de/anticheat/checks/AimSnapCheck.class \
             de/anticheat/checks/KillAuraAngleCheck.class \
@@ -143,14 +144,14 @@ jobs:
             de/anticheat/checks/BadPacketsCheck.class; do
             grep -Fxq "$class" "$CONTENTS" || { echo "::error::Missing class: $class"; exit 1; }
           done
-          unzip -p "$JAR" plugin.yml | grep -Fxq "version: 2.0.0"
+          unzip -p "$JAR" plugin.yml | grep -Fxq "version: 2.1.0"
           unzip -p "$JAR" plugin.yml | grep -Fxq "depend: [packetevents]"
-          echo "GlowAC 2.0.0 metadata and all expansion check classes are present."
+          echo "GlowAC 2.1.0 metadata and Bedrock compatibility classes are present."
 
       - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
-          name: ModTools-2.0.0
-          path: target/ModTools-2.0.0.jar
+          name: ModTools-2.1.0
+          path: target/ModTools-2.1.0.jar
           if-no-files-found: error
           retention-days: 14

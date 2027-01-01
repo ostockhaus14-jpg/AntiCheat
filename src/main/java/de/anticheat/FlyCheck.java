@@ -48,6 +48,11 @@ public final class FlyCheck implements Listener, Runnable {
         for (Player p : Bukkit.getOnlinePlayers()) {
             PlayerData d = plugin.data(p);
             Location loc = p.getLocation();
+            if (!plugin.checkEnabledFor(CHECK, p)) {
+                d.hoverY = loc.getY();
+                d.hoverTicks = 0;
+                continue;
+            }
 
             if (lag || now < d.flyExemptUntil || allowed(p) || supported(p)
                     || Math.abs(loc.getY() - d.hoverY) >= plugin.num(CHECK, "min-move", 0.5)) {
@@ -56,9 +61,13 @@ public final class FlyCheck implements Listener, Runnable {
                 continue;
             }
 
-            if (++d.hoverTicks < plugin.num(CHECK, "hover-ticks", 60)) continue;
+            double requiredHoverTicks = plugin.num(CHECK, "hover-ticks", 60);
+            if (plugin.isBedrock(p)) {
+                requiredHoverTicks *= plugin.getConfig().getDouble("bedrock.fly-hover-ticks-multiplier", 1.25);
+            }
+            if (++d.hoverTicks < requiredHoverTicks) continue;
             d.hoverTicks = 0;
-            if (plugin.violations().flag(p, CHECK, 1, "schwebt bei Y=" + loc.getY())) {
+            if (plugin.flag(p, CHECK, 1, "schwebt bei Y=" + loc.getY())) {
                 pullDown(p);
             }
         }

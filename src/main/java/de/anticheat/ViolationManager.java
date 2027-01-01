@@ -156,7 +156,9 @@ public final class ViolationManager {
         double max = plugin.num(check, "max-vl", 20);
         boolean kickOnMaxVl = cfg.getBoolean("checks." + check + ".kick-on-max-vl",
                 cfg.getBoolean("punishment.enabled", true));
-        if (kickOnMaxVl && vl >= max) {
+        boolean bedrock = plugin.isBedrock(p);
+        boolean bedrockPunishments = cfg.getBoolean("bedrock.punishments.enabled", false);
+        if (kickOnMaxVl && (!bedrock || bedrockPunishments) && vl >= max) {
             d.vl.remove(check);
             for (String cmd : cfg.getStringList("punishment.commands")) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd
@@ -165,7 +167,9 @@ public final class ViolationManager {
                         .replace("%vl%", String.format(Locale.ROOT, "%.1f", vl)));
             }
         }
-        return cfg.getBoolean("checks." + check + ".cancel-action",
+        boolean cancelAction = cfg.getBoolean("checks." + check + ".cancel-action",
                 cfg.getBoolean("settings.setback", true));
+        if (bedrock && !cfg.getBoolean("bedrock.cancel-actions", false)) return false;
+        return cancelAction;
     }
 }

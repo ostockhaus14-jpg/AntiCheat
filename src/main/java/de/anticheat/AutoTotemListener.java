@@ -94,7 +94,7 @@ public final class AutoTotemListener implements Listener {
 
     private boolean skip(Player p) {
         GameMode gm = p.getGameMode();
-        return !plugin.enabled(CHECK) || plugin.isBypassed(p)
+        return !plugin.checkEnabledFor(CHECK, p) || plugin.isBypassed(p)
                 || gm == GameMode.CREATIVE || gm == GameMode.SPECTATOR;
     }
 
@@ -106,7 +106,7 @@ public final class AutoTotemListener implements Listener {
 
     private boolean report(Player p, String action, String reason) {
         String text = action + " " + reason;
-        return plugin.violations().flag(p, CHECK, 1, text);
+        return plugin.flag(p, CHECK, 1, text);
     }
 
     /** Beschreibt, was der Klick bewirkt. */
