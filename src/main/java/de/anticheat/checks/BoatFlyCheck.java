@@ -37,5 +37,5 @@ public final class BoatFlyCheck extends CheckBase {
     private static boolean nearPiston(Location l){Material m=l.clone().subtract(0,1,0).getBlock().getType();return m==Material.PISTON||m==Material.STICKY_PISTON;}
     @EventHandler public void quit(PlayerQuitEvent e){plugin.data(e.getPlayer()).clearState("boatfly");}
     @EventHandler public void teleport(PlayerTeleportEvent e){plugin.data(e.getPlayer()).clearState("boatfly");}
-    private static final class State{int ticks,lastTick=-1;double lastY;}
+    private static final class State{int ticks;long lastTick=-1;double lastY;}
 }
