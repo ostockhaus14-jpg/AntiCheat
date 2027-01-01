@@ -15,7 +15,7 @@ public final class TimerCheck extends CheckBase implements Runnable, Listener {
     public void run(){
         long tick=plugin.serverTick();
         for(Player p:Bukkit.getOnlinePlayers()){
-            if(!enabled(p)||networkUnstable(p)||p.isGliding()||p.isInsideVehicle()
+            if(!enabled(p)||networkUnstable(p)||p.isGliding()||p.isRiptiding()||p.isInsideVehicle()
                     ||p.getAllowFlight()||p.isFlying())continue;
             PlayerData data=plugin.data(p);
             State s=data.state("timer_packet",State::new);
