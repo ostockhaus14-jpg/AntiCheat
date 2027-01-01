@@ -14,7 +14,7 @@ public final class HighJumpCheck extends CheckBase {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void move(PlayerMoveEvent e){
         Player p=e.getPlayer();
-        if(!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p,plugin)
+        if(e.getTo()==null||!enabled(p)||networkUnstable(p)||MovementCheckUtil.exempt(p,plugin)
                 ||MovementCheckUtil.jumpBoost(p)||p.hasPotionEffect(PotionEffectType.LEVITATION))return;
         State s=plugin.data(p).state("highjump",State::new);
         double dy=e.getTo().getY()-e.getFrom().getY();
