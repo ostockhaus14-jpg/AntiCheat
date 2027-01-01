@@ -58,7 +58,8 @@ public final class AimAssistCheck extends CheckBase {
 
         int required = Math.max(2, (int) plugin.num(checkName, "snap-buffer", 4));
         long cooldown = millisToTicks(plugin.num(checkName, "flag-cooldown-ms", 2500.0));
-        if (state.snapTicks.size() >= required && tick - state.lastSnapFlagTick >= cooldown) {
+        if (state.snapTicks.size() >= required
+                && (state.lastSnapFlagTick == Long.MIN_VALUE || tick - state.lastSnapFlagTick >= cooldown)) {
             state.lastSnapFlagTick = tick;
             state.snapTicks.clear();
             if (flag(player, 0.5, String.format(java.util.Locale.ROOT,
@@ -166,7 +167,8 @@ public final class AimAssistCheck extends CheckBase {
 
         int requiredStreak = Math.max(15, (int) plugin.num(checkName, "linear-buffer", 16));
         long cooldown = millisToTicks(plugin.num(checkName, "flag-cooldown-ms", 2500.0));
-        if (state.linearStreak >= requiredStreak && tick - state.lastLinearFlagTick >= cooldown) {
+        if (state.linearStreak >= requiredStreak
+                && (state.lastLinearFlagTick == Long.MIN_VALUE || tick - state.lastLinearFlagTick >= cooldown)) {
             state.lastLinearFlagTick = tick;
             state.linearStreak = 0;
             if (flag(player, 0.5, String.format(java.util.Locale.ROOT,
